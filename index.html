@@ -524,7 +524,7 @@ body.fx .card{transition:transform .15s ease-out,box-shadow .25s;transform-style
 
   // snow
   (function(){
-    var c=document.getElementById('snow'),x=c.getContext('2d'),flakes=[],w,h,run=true,mx=-999,my=-999;
+    var c=document.getElementById('snow'),x=c.getContext('2d'),flakes=[],w,h,run=false,mx=-999,my=-999,last=0,lastW=0,loop=0;
     addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){mx=e.clientX;my=e.clientY}});
     document.addEventListener('pointerleave',function(){mx=my=-999});
     var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
@@ -547,12 +547,14 @@ body.fx .card{transition:transform .15s ease-out,box-shadow .25s;transform-style
           x.beginPath();flake(R);x.strokeStyle='rgba(255,255,255,.98)';x.lineWidth=1.2;x.stroke()}
         else{x.beginPath();flake(R);x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1;x.stroke()}
         x.restore();})}
-    function step(){if(!run)return;flakes.forEach(function(f){f.d+=.01;f.a+=f.spin;f.y+=f.s;f.x+=Math.sin(f.d)*.3;var dx=f.x-mx,dy=f.y-my,dd=dx*dx+dy*dy;if(dd<6400){var k=(80-Math.sqrt(dd))/80*2.2;f.x+=dx/Math.sqrt(dd||1)*k;f.y+=dy/Math.sqrt(dd||1)*k}if(f.y>h+4){f.y=-4;f.x=Math.random()*w}});draw();requestAnimationFrame(step)}
-    function start(){run=!mq.matches&&!document.hidden;draw();if(run)requestAnimationFrame(step)}
-    size();make();start();
-    addEventListener('resize',function(){size();make();draw()});
-    document.addEventListener('visibilitychange',function(){run=false;setTimeout(start,50)});
-    if(mq.addEventListener)mq.addEventListener('change',function(){run=false;setTimeout(start,50)});
+    function step(t){if(!run)return;var dt=last?Math.min((t-last)/16.7,3):1;last=t;var sp=(mq.matches?.35:1)*dt;
+      flakes.forEach(function(f){f.d+=.01*sp;f.a+=f.spin*sp;f.y+=f.s*sp;f.x+=Math.sin(f.d)*.3*sp;var dx=f.x-mx,dy=f.y-my,dd=dx*dx+dy*dy;if(dd<6400){var k=(80-Math.sqrt(dd))/80*2.2;f.x+=dx/Math.sqrt(dd||1)*k;f.y+=dy/Math.sqrt(dd||1)*k}if(f.y>h+6){f.y=-6;f.x=Math.random()*w}if(f.x<-10)f.x=w+8;if(f.x>w+10)f.x=-8});
+      draw();loop=requestAnimationFrame(step)}
+    function start(){cancelAnimationFrame(loop);last=0;run=!document.hidden;draw();if(run)loop=requestAnimationFrame(step)}
+    size();lastW=w;make();start();
+    addEventListener('resize',function(){size();if(Math.abs(w-lastW)>40){lastW=w;make()}draw()});
+    document.addEventListener('visibilitychange',start);
+    if(mq.addEventListener)mq.addEventListener('change',start);
     btn.addEventListener('click',draw);
   })();
 
