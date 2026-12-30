@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clair｜AI × ESG 作品集</title>
+<meta name="description" content="Clair 的個人作品集：軟體系統 PM、ESG 查證與 AI 應用。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@300;500;700;900&family=Huninn&family=Nunito:wght@300;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--round:'Zen Maru Gothic','Huninn','Nunito',sans-serif;
+  --oat:#F4F0E8; --paper:#FBF8F1; --sage:#8A9A82; --sage-soft:#E3E8DC; --moss:#4E6334;
+  --wood:#A89276; --wood-ink:#6E6152; --mustard:#D4A53A; --rose:#B5857F; --ink:#2F3830; --ink-2:#4A534B;
+  --line:#D9D1C3; --card:#FFFDF8; --shadow:0 1px 2px rgba(47,56,48,.06),0 8px 24px rgba(47,56,48,.08);
+  --bg:var(--oat); --text:var(--ink); --text-2:var(--ink-2); --head:var(--moss); --panel:var(--sage-soft);
+}
+[data-theme="dark"]{
+  --bg:#232A24; --card:#2C342D; --paper:#2A312B; --panel:#323B33; --text:#EFEAE0; --text-2:#C9C2B4;
+  --head:#C9D3BE; --line:#465046; --wood-ink:#CDBBA2; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans TC',system-ui,sans-serif;font-size:16px;line-height:1.7;transition:background .3s,color .3s}
+a{color:var(--head)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--card);padding:8px 12px;z-index:10}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:2px;border-radius:6px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font-family:'Nunito','Zen Maru Gothic',sans-serif;font-weight:800;font-size:24px;color:var(--head);text-decoration:none;letter-spacing:.02em}
+.logo span{color:var(--mustard)}
+.navlinks{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.navlinks a{color:var(--text-2);text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px}
+.navlinks a:hover{background:var(--panel);color:var(--text)}
+.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.solid{background:var(--moss);border-color:var(--moss);color:#fff}
+[data-theme="dark"] .btn.solid{background:#8A9A82;border-color:#8A9A82;color:#1E241F}
+.btn.icon{width:44px;padding:0;justify-content:center}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:120px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:96px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.18em;color:var(--wood-ink);text-transform:uppercase}
+.eyebrow::before{content:"";width:28px;height:3px;background:var(--mustard);border-radius:2px}
+h1{font-family:'Nunito','Zen Maru Gothic','Huninn',sans-serif;font-weight:900;font-size:clamp(64px,11vw,132px);line-height:.95;margin:16px 0 12px;color:var(--head);letter-spacing:-.01em}
+.role{font-family:var(--round);font-size:clamp(18px,2.2vw,24px);font-weight:300;letter-spacing:.04em;margin:0 0 16px}
+.role em{font-style:normal;color:var(--mustard);font-weight:900}
+.role b{font-weight:700}
+.lead{color:var(--text-2);max-width:28em;margin:0 0 44px;text-wrap:pretty}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.art{position:relative;max-width:360px;justify-self:center;width:100%;min-width:220px}
+.art svg{width:100%;height:100%}
+.facts{display:flex;gap:48px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.facts div{font-size:14px;color:var(--text-2)}
+.facts strong{display:block;font-family:var(--round);font-weight:900;font-size:22px;color:var(--text)}
+
+section{padding:120px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+h2{font-family:var(--round);font-weight:900;font-size:clamp(26px,3.6vw,38px);margin:0;color:var(--head);line-height:1.2}
+h2 small{display:block;font-family:'Nunito',var(--round);font-size:13px;font-weight:300;letter-spacing:.28em;color:var(--wood-ink);margin-bottom:6px}
+
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-size:15px;cursor:pointer;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text-2)}
+.chip[aria-pressed="true"]{background:var(--head);color:var(--bg);border-color:var(--head)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px;max-width:860px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px)}
+.card[hidden]{display:none}
+.thumb{aspect-ratio:16/10;display:block}
+.thumb svg{width:100%;height:100%;display:block}
+.card-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.num{font-family:'Nunito','Zen Maru Gothic',sans-serif;font-size:14px;color:var(--wood-ink);letter-spacing:.1em}
+h3{font-family:var(--round);font-weight:500;font-size:19px;margin:0;line-height:1.35}
+.card p{margin:0;color:var(--text-2);font-size:14px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--panel);color:var(--text-2)}
+.more{font:inherit;font-size:15px;cursor:pointer;margin-top:auto;align-self:flex-start;min-height:44px;background:none;border:none;color:var(--head);font-weight:700;padding:8px 0;display:inline-flex;align-items:center;gap:6px}
+.more svg{transition:transform .25s}
+.more:hover .more-v{transform:translateY(2px)}
+.detail{border-top:1px dashed var(--line);padding-top:12px;font-size:15px;color:var(--text-2)}
+.detail ul{margin:0;padding-left:18px}
+.detail li{margin-bottom:4px}
+
+/* about / skills */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.panel{background:var(--panel);border-radius:24px;padding:28px}
+.panel h3{margin-bottom:14px;color:var(--head)}
+.skill{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.skill:last-child{border-bottom:none}
+.skill b{font-weight:700}
+.skill span{color:var(--text-2)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.cert{display:flex;gap:12px;align-items:flex-start;padding:8px 0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mustard);margin-top:9px;flex:none}
+
+/* versions */
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:18px;max-width:760px}
+.timeline li{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.ver{font-family:'Nunito','Zen Maru Gothic',sans-serif;font-weight:800;color:var(--head);font-size:20px}
+.timeline .now{font-size:13px;background:var(--mustard);color:#2F3830;padding:2px 10px;border-radius:999px;font-weight:700}
+
+/* contact */
+.contact{background:var(--moss);color:#F4F0E8;border-radius:32px;padding:64px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;position:relative;overflow:hidden}
+[data-theme="dark"] .contact{background:#3A4A33}
+.contact h2{color:#F4F0E8}
+.contact p{color:#E3E8DC;margin:12px 0 0}
+.contact .btn{background:#F4F0E8;color:#2F3830;border-color:#F4F0E8}
+.contact .btn.ghost{background:transparent;color:#F4F0E8;border-color:#C9D3BE}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#F4F0E8;padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+footer{padding:32px 0 48px;color:var(--text-2);font-size:14px;text-align:center}
+
+/* photo */
+.photo-frame{position:relative;width:100%;aspect-ratio:4/5;border-radius:220px 220px 28px 28px;overflow:hidden;background:var(--sage-soft);border:2px dashed var(--wood);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--wood-ink);font-size:15px}
+[data-theme="dark"] .photo-frame{background:#323B33}
+.photo-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art .sun{position:absolute;width:76px;height:76px;border-radius:50%;background:var(--mustard);top:6%;right:-4%;box-shadow:0 0 0 10px color-mix(in srgb,var(--mustard) 25%,transparent)}
+.art .hill{position:absolute;left:-8%;bottom:-6%;width:70%;height:28%;background:var(--moss);border-radius:60% 60% 18px 18px;opacity:.9}
+.art .tagline{position:absolute;left:-6%;bottom:12%;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;box-shadow:var(--shadow);font-weight:700}
+
+/* banners */
+.banner{display:flex;align-items:center;gap:22px;border-radius:28px;padding:24px 30px;margin-bottom:72px;position:relative;overflow:hidden;flex-wrap:wrap}
+.banner .ico{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.55);flex:none}
+.banner h2{margin:0}
+.banner .grow{flex:1;min-width:200px}
+.banner .leaf{position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;opacity:.35;pointer-events:none;z-index:0}
+.banner>*:not(.leaf){position:relative;z-index:1}
+.b-sage{background:#DDE4D5}.b-sage .leaf{background:#8A9A82}
+.b-sand{background:#EFE3CE}.b-sand .leaf{background:#D4A53A}
+.b-rose{background:#EEDDD8}.b-rose .leaf{background:#B5857F}
+.b-wood{background:#E6DED2}.b-wood .leaf{background:#A89276}
+[data-theme="dark"] .banner{background:#323B33}
+[data-theme="dark"] .banner .ico{background:rgba(255,255,255,.08)}
+.banner h2,.banner h2 small{color:#2F3830}
+[data-theme="dark"] .banner h2{color:var(--head)}[data-theme="dark"] .banner h2 small{color:var(--wood-ink)}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;max-width:860px;margin:0 auto}
+.tile{font:inherit;text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:10px;color:var(--text);box-shadow:var(--shadow);transition:transform .2s,background .2s;min-height:0}
+.tile:hover{transform:translateY(-3px)}
+.tile .ti{width:44px;height:44px;border-radius:14px;display:grid;place-items:center}
+.tile b{font-family:var(--round);font-weight:700;font-size:17px}
+.tile .tdesc{color:var(--text-2);font-size:14px}
+.tile[aria-expanded="true"]{background:var(--panel)}
+.tile .tmore{font-size:14px;color:var(--text-2);border-top:1px dashed var(--line);padding-top:8px}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:32px;max-width:860px;margin:0 auto}
+.badge{box-shadow:none!important;background:transparent;border:none;border-radius:22px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:var(--shadow)}
+.seal{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;border:2px dashed currentColor;box-shadow:0 6px 16px rgba(30,36,31,.18)}
+.badge b{font-family:var(--round);font-weight:700;font-size:16px}
+.badge span{font-size:13px;color:var(--text-2)}
+.toolrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.toolrow .chip{background:var(--card)}
+
+/* images */
+.logo{display:inline-flex;align-items:center;gap:10px}
+.logo img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--mustard)}
+.photo-frame.has-img{display:block;border:none;background:none;aspect-ratio:auto}
+.photo-frame.has-img img{position:static;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.forest{padding:0}
+.forest figure{margin:0;position:relative;height:clamp(220px,26vw,300px);overflow:hidden;background:#2B3326}
+.forest figure::before{content:"";position:absolute;inset:-40px;background:url(../../images/clair-forest-v26.jpg) center/cover;filter:blur(22px) brightness(.85);transform:scale(1.15)}
+.forest img{position:relative;display:block;height:100%;width:auto;max-width:none;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.forest figcaption{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;color:#F4F0E8;width:min(38%,420px);padding-left:max(32px,calc((100vw - 1040px)/2 + 32px));background:linear-gradient(90deg,rgba(30,36,31,.55),rgba(30,36,31,0))}
+.forest .eyebrow{color:#E3E8DC}
+.forest p{font-family:var(--round);font-size:clamp(20px,2.4vw,30px);font-weight:300;letter-spacing:.04em;margin:10px 0 0;line-height:1.5}
+.forest p b{font-weight:900;color:#F3D98C}
+.contact.with-wing{grid-template-columns:200px minmax(0,1fr);gap:48px}
+.contact .wing{width:100%;height:100%;min-height:280px;object-fit:cover;object-position:30% 40%;border-radius:120px 120px 20px 20px;display:block}
+.contact .cta{margin-top:28px}
+
+/* dialog (second layer) */
+dialog.layer{border:none;padding:0;border-radius:28px;max-width:560px;width:calc(100% - 40px);background:var(--card);color:var(--text);box-shadow:0 30px 80px rgba(30,36,31,.35)}
+dialog.layer::backdrop{background:rgba(35,42,36,.45);backdrop-filter:blur(4px)}
+.layer .lhead{padding:36px 40px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.layer .lbody{padding:20px 40px 40px;color:var(--text-2)}
+.layer .lbody ul{margin:0;padding-left:20px}.layer .lbody li{margin-bottom:10px}
+.layer h3{font-size:24px;color:var(--head)}
+.layer .num{display:block;margin-bottom:6px}
+.badge{font:inherit;cursor:pointer;color:inherit}
+.badge .bmore{font-size:14px;color:var(--text-2);max-width:16em;line-height:1.6}
+.badge[aria-expanded="true"] .seal{border-style:solid}
+
+/* snow */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+nav,header,main,footer{position:relative;z-index:1}
+nav{position:sticky;z-index:5}
+
+/* pointer effects (desktop only) */
+#glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(212,165,58,.16),rgba(212,165,58,0) 65%);opacity:0;transition:opacity .4s}
+[data-theme="dark"] #glow{background:radial-gradient(circle,rgba(201,211,190,.14),rgba(201,211,190,0) 65%)}
+body.fx #glow{opacity:1}
+body.fx .card{transition:transform .15s ease-out,box-shadow .25s;transform-style:preserve-3d;will-change:transform}
+
+/* more chevron */
+.more-v{display:block;width:30px;height:13px;margin:6px auto 0;color:var(--text-2);opacity:.75;transition:transform .25s,opacity .2s}
+.tile .more-v{margin:4px 0 0}
+.tile:hover .more-v,.badge:hover .more-v{opacity:1}
+[aria-expanded="true"] .more-v{transform:rotate(180deg)}
+.more .more-v{display:inline-block;margin:0 0 0 4px;width:22px;height:10px;opacity:1;color:var(--head)}
+
+/* banner gaps */
+#works .banner,#about .banner{margin-bottom:53px}
+@media (max-width:600px){#works .banner,#about .banner{margin-bottom:40px}}
+
+/* reveal */
+.reveal{animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* responsive */
+@media (max-width:900px){
+  .hero{padding:72px 0 72px}
+  .hero .wrap{grid-template-columns:1fr;gap:24px}
+  .art{max-width:260px;order:-1}
+  .grid{grid-template-columns:1fr 1fr}
+  .split,.contact{grid-template-columns:1fr}
+  .tiles,.badges{grid-template-columns:1fr 1fr}
+  .contact.with-wing{grid-template-columns:1fr}
+  .contact .wing{height:180px;min-height:0;border-radius:90px 90px 20px 20px;max-width:260px}
+  .contact{padding:40px 28px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 22px}
+  .navlinks a{display:none}
+  .grid{grid-template-columns:1fr;max-width:360px;gap:40px}
+  section{padding:80px 0}
+  .skill{grid-template-columns:1fr;gap:2px}
+  .banner{padding:18px}
+  .forest figcaption{position:relative;width:auto;padding:20px 22px;background:#2B3326;display:block}
+  .forest figure{height:auto}
+  .forest figure img{height:220px}
+  .layer .lhead{padding:28px 24px 0}.layer .lbody{padding:16px 24px 28px}
+  .badges{grid-template-columns:1fr 1fr}
+  .timeline li{grid-template-columns:1fr auto}
+  .timeline li .desc{grid-column:1/-1;order:3}
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div>
+<a class="skip" href="#works">跳到作品</a>
+
+<nav aria-label="主選單">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="../../images/clair-avatar-v26.jpg" alt="" width="34" height="34">Clair<span>.</span></a>
+    <div class="navlinks">
+      <a href="#works">作品</a>
+      <a href="#about">能力</a>
+      <a href="#certs">證照</a>
+      <a href="#contact">聯絡</a>
+      <button class="btn icon" id="themeBtn" type="button" aria-label="切換深色模式" aria-pressed="false">
+        <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Portfolio · 2026</span>
+      <h1>Clair</h1>
+      <p class="role"><b>軟體系統 PM</b> <em>×</em> ESG 查證 <em>×</em> <b>AI 應用</b></p>
+      <p class="lead">十年以上軟體系統專案管理經驗，持有多張國際 ESG 內部查證員證書。現在把 RAG、LLM 微調與影像辨識做成真的能用的工具，讓永續資料更好查、更好懂。</p>
+      <div class="cta">
+        <a class="btn solid" href="#works">看作品
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
+        <a class="btn" href="#contact">聯絡我</a>
+      </div>
+      <div class="facts">
+        <div><strong>10 年以上</strong>軟體系統 PM</div>
+        <div><strong>5 類</strong>ESG 查證 · Gemini 認證</div>
+        <div><strong>AI 課程</strong>RAG · 微調 · 影像</div>
+      </div>
+    </div>
+    <div class="art">
+      <span class="sun" aria-hidden="true"></span>
+      <div class="photo-frame has-img" id="photo">
+        <img src="../../images/clair-portrait-v26.jpg" alt="Clair 的形象插畫：長金髮、尖耳朵的精靈女孩半身像" width="560" height="784">
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="works" aria-labelledby="works-title" style="padding-top:94px">
+  <div class="wrap">
+    <div class="banner b-sage">
+      <span class="leaf" aria-hidden="true"></span>
+      <span class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4E6334" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
+      <h2 class="grow" id="works-title"><small>01 · SELECTED WORKS</small>精選作品</h2>
+      <div class="filters" role="group" aria-label="依類型篩選作品">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-filter="rag" aria-pressed="false">RAG 問答</button>
+        <button class="chip" type="button" data-filter="llm" aria-pressed="false">LLM 微調</button>
+        <button class="chip" type="button" data-filter="vision" aria-pressed="false">影像辨識</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <article class="card" data-cat="rag">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#DCE8D6"/><circle cx="270" cy="40" r="46" fill="#F3D98C" opacity=".7"/><path d="M0 170 Q80 150 160 168 T320 160 V200 H0Z" fill="#B9CDAE"/>
+          <g transform="translate(58 92)"><path d="M0 10 Q45 -8 90 10 V78 Q45 60 0 78Z" fill="#FFFDF6" stroke="#6E6152" stroke-width="2.5"/><path d="M90 10 Q135 -8 180 10 V78 Q135 60 90 78Z" fill="#FFF7E3" stroke="#6E6152" stroke-width="2.5"/><path d="M14 24h58M14 36h50M14 48h56M104 24h58M104 36h46" stroke="#C9BBA4" stroke-width="4" stroke-linecap="round"/><path d="M104 48h40" stroke="#D4A53A" stroke-width="5" stroke-linecap="round"/></g>
+          <g transform="translate(118 30)"><rect x="0" y="12" width="64" height="52" rx="18" fill="#7FA36E"/><rect x="10" y="24" width="44" height="26" rx="12" fill="#FFFDF6"/><circle cx="23" cy="37" r="5" fill="#2F3830"/><circle cx="41" cy="37" r="5" fill="#2F3830"/><circle cx="25" cy="35" r="1.6" fill="#fff"/><circle cx="43" cy="35" r="1.6" fill="#fff"/><path d="M28 45 q4 4 8 0" stroke="#2F3830" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M32 12 V2" stroke="#6E6152" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="2" r="5" fill="#E07A5F"/><circle cx="6" cy="40" r="5" fill="#F2A7A0" opacity=".8"/><circle cx="58" cy="40" r="5" fill="#F2A7A0" opacity=".8"/></g>
+          <g transform="translate(196 22)"><rect width="70" height="38" rx="14" fill="#FFFDF6" stroke="#4E6334" stroke-width="2.5"/><path d="M18 38 l-6 12 l16 -12" fill="#FFFDF6" stroke="#4E6334" stroke-width="2.5" stroke-linejoin="round"/><text x="35" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#4E6334" font-family="Nunito,sans-serif">Q&amp;A</text></g>
+          <g transform="translate(36 40)"><circle r="16" fill="none" stroke="#E07A5F" stroke-width="4"/><path d="M11 11 l14 14" stroke="#E07A5F" stroke-width="6" stroke-linecap="round"/></g>
+          <path d="M288 110 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#D4A53A"/><path d="M30 120 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z" fill="#FFFDF6"/></svg>
+        </div>
+        <div class="card-body">
+          <span class="num">01 · RAG</span>
+          <h3>永續發展年報智慧問答</h3>
+          <p>把國家永續發展年報變成可以直接發問的助理，答案附上出處段落。</p>
+          <div class="tags"><span class="tag">RAG</span><span class="tag">Streamlit</span><span class="tag">LINE</span></div>
+          <button class="more" type="button" aria-haspopup="dialog" data-detail="d1">看詳情
+            <svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="detail" id="d1" hidden>
+            <ul>
+              <li>年報切段建索引，先找出相關段落，再交給模型回答</li>
+              <li>先做成桌面版，再改寫成 Streamlit 線上版部署</li>
+              <li>答案可以一鍵推送到 LINE</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="llm">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#F6E7C6"/><circle cx="52" cy="46" r="38" fill="#F2B8A8" opacity=".55"/><path d="M0 172 Q90 150 180 170 T320 164 V200 H0Z" fill="#EAD2A1"/>
+          <g transform="translate(120 52)"><rect x="0" y="20" width="76" height="62" rx="22" fill="#8FB0C9"/><rect x="12" y="34" width="52" height="30" rx="14" fill="#FFFDF6"/><path d="M24 48 q5 -6 10 0 M42 48 q5 -6 10 0" stroke="#2F3830" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33 57 q5 5 10 0" stroke="#2F3830" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M-6 16 L38 0 L82 16 L38 30Z" fill="#2F3830"/><path d="M72 18 V36" stroke="#D4A53A" stroke-width="3"/><circle cx="72" cy="38" r="4" fill="#D4A53A"/><rect x="22" y="82" width="32" height="22" rx="8" fill="#7C9BB3"/></g>
+          <g transform="translate(26 70)"><rect width="78" height="30" rx="14" fill="#FFFDF6" stroke="#B5857F" stroke-width="2.5"/><path d="M14 15h36" stroke="#D9C7AE" stroke-width="5" stroke-linecap="round"/><circle cx="62" cy="15" r="4" fill="#B5857F"/></g>
+          <g transform="translate(216 58)"><rect width="80" height="32" rx="14" fill="#4E6334"/><path d="M14 16h44" stroke="#C9D3BE" stroke-width="5" stroke-linecap="round"/><path d="M66 10 l4 6 -4 6" stroke="#F3D98C" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+          <g transform="translate(222 112)"><rect x="0" y="40" width="18" height="18" rx="4" fill="#D4A53A"/><rect x="24" y="26" width="18" height="32" rx="4" fill="#E07A5F"/><rect x="48" y="8" width="18" height="50" rx="4" fill="#7FA36E"/><path d="M57 -6 l3 6 6 2 -6 2 -3 6 -3 -6 -6 -2 6 -2z" fill="#D4A53A"/></g>
+          <text x="40" y="150" font-size="15" font-weight="900" fill="#6E6152" font-family="Nunito,sans-serif">SFT → DPO</text>
+          <path d="M100 28 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFFDF6"/></svg>
+        </div>
+        <div class="card-body">
+          <span class="num">02 · LLM</span>
+          <h3>稽核問答聊天機器人</h3>
+          <p>用稽核題庫微調小型語言模型，比較微調前後回答品質。</p>
+          <div class="tags"><span class="tag">SFT</span><span class="tag">DPO</span><span class="tag">Gradio</span></div>
+          <button class="more" type="button" aria-haspopup="dialog" data-detail="d2">看詳情
+            <svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="detail" id="d2" hidden>
+            <ul>
+              <li>先 SFT（監督式微調）再 DPO（偏好優化），比較原始、SFT、SFT＋DPO 三個模型</li>
+              <li>另比較 FP16、INT8、INT4 量化的效果與資源用量</li>
+              <li>心得：模型學得會回答格式，但遇到新題仍可能編造，需要搭配檢索</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="vision">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#EBDDD6"/><circle cx="262" cy="52" r="40" fill="#C9D9B8" opacity=".7"/><path d="M0 168 Q100 150 200 166 T320 158 V200 H0Z" fill="#B9CDAE"/>
+          <g transform="translate(110 54)"><path d="M10 40 L6 4 L36 26Z" fill="#8C6E5A"/><path d="M90 40 L94 10 L66 26Z" fill="#8C6E5A"/><path d="M80 12 L96 12" stroke="#EBDDD6" stroke-width="8"/><ellipse cx="50" cy="62" rx="48" ry="42" fill="#8C6E5A"/><ellipse cx="50" cy="74" rx="26" ry="20" fill="#F1E3D3"/><circle cx="34" cy="58" r="7" fill="#2F3830"/><circle cx="66" cy="58" r="7" fill="#2F3830"/><circle cx="36" cy="56" r="2.4" fill="#fff"/><circle cx="68" cy="56" r="2.4" fill="#fff"/><path d="M46 70 h8 l-4 5z" fill="#E07A5F"/><path d="M50 75 q-6 7 -12 2 M50 75 q6 7 12 2" stroke="#2F3830" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M8 70 h-22 M8 78 h-20 M92 70 h22 M92 78 h20" stroke="#6E6152" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="76" r="6" fill="#F2A7A0" opacity=".7"/><circle cx="78" cy="76" r="6" fill="#F2A7A0" opacity=".7"/></g>
+          <g stroke="#D4A53A" stroke-width="5" fill="none" stroke-linecap="round"><path d="M180 44 h18 v18"/><path d="M164 44 h-18 v18" opacity="0"/></g>
+          <g stroke="#D4A53A" stroke-width="5" fill="none" stroke-linecap="round"><path d="M176 50 h22 v20"/><path d="M198 108 v20 h-22"/><path d="M96 128 h-22 v-20"/><path d="M74 70 v-20 h22"/></g>
+          <g transform="translate(206 34)"><rect width="66" height="26" rx="13" fill="#4E6334"/><text x="33" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#F4F0E8" font-family="Zen Maru Gothic,Huninn,sans-serif">剪耳 ✓</text></g>
+          <g fill="#6E6152" opacity=".5"><circle cx="40" cy="150" r="6"/><circle cx="31" cy="140" r="3"/><circle cx="40" cy="136" r="3"/><circle cx="49" cy="140" r="3"/><circle cx="276" cy="140" r="6"/><circle cx="267" cy="130" r="3"/><circle cx="276" cy="126" r="3"/><circle cx="285" cy="130" r="3"/></g>
+          <path d="M248 96 c-6 -8 -18 0 -10 9 l10 9 10 -9 c8 -9 -4 -17 -10 -9z" fill="#E07A5F"/></svg>
+        </div>
+        <div class="card-body">
+          <span class="num">03 · VISION</span>
+          <h3>流浪貓剪耳（TNR）辨識</h3>
+          <p>三人小組專題：用影像辨識找出已結紮的剪耳標記，並連結 ESG 議題。</p>
+          <div class="tags"><span class="tag">YOLO</span><span class="tag">ESG</span></div>
+          <button class="more" type="button" aria-haspopup="dialog" data-detail="d3">看詳情
+            <svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="detail" id="d3" hidden>
+            <ul>
+              <li>蒐集並標註流浪貓照片，訓練 YOLO 模型辨識剪耳</li>
+              <li>幫助志工判斷哪些貓已完成 TNR，減少重複捕捉</li>
+              <li>簡報中逐頁對應 ESG 面向</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="forest" aria-label="形象插畫">
+  <figure>
+    <img src="../../images/clair-forest-v26.jpg" alt="Clair 的形象插畫：長金髮、穿綠色長袍、背著透明翅膀的精靈站在森林小徑" width="1240" height="768" loading="lazy">
+    <figcaption><div><span class="eyebrow">Clair · 2026</span><p><b>AI × 永續</b><br>= 可盼望 + 無限性</p></div></figcaption>
+  </figure>
+</section>
+
+<section id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="banner b-sand">
+      <span class="leaf" aria-hidden="true"></span>
+      <span class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8A6A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></span>
+      <h2 class="grow" id="about-title"><small>02 · SKILLS</small>我能做的事</h2>
+      
+    </div>
+    <div class="tiles">
+      <button class="tile" type="button" aria-expanded="false">
+        <span class="ti" style="background:#DDE4D5" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4E6334" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
+        <b>專案管理</b><span class="tdesc">十年以上軟體系統 PM</span>
+        <svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="tmore" hidden>需求訪談、時程規劃、跨部門協調，把想法變成上線的系統。</span>
+      </button>
+      <button class="tile" type="button" aria-expanded="false">
+        <span class="ti" style="background:#EFE3CE" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6A1F" stroke-width="2" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-10-1 12-5 16-10 16"/><path d="M4 20c4-4 7-6 10-7"/></svg></span>
+        <b>ESG 查證</b><span class="tdesc">國際內部查證員</span>
+        <svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="tmore" hidden>碳盤查、碳足跡、能源、職業安全，讀得懂永續報告背後的數字。</span>
+      </button>
+      <button class="tile" type="button" aria-expanded="false">
+        <span class="ti" style="background:#EEDDD8" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8C5A54" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span>
+        <b>AI 應用</b><span class="tdesc">RAG · 微調 · 影像</span>
+        <svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="tmore" hidden>RAG 問答、向量資料庫、LLM 微調、YOLO 影像辨識、FastMCP 工具。</span>
+      </button>
+      <button class="tile" type="button" aria-expanded="false">
+        <span class="ti" style="background:#E6DED2" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6E6152" stroke-width="2" stroke-linecap="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><path d="M12 22a10 10 0 1 1 10-10c0 2-1.5 3-3 3h-2a2 2 0 0 0-1.5 3.3A2 2 0 0 1 12 22z"/></svg></span>
+        <b>設計感</b><span class="tdesc">藝術底蘊</span>
+        <svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="tmore" hidden>重視介面、簡報與報告的清楚好讀，這個作品集也是自己參與設計。</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="certs" aria-labelledby="cert-title" style="padding-top:0;padding-bottom:24px">
+  <style>#certs .banner{margin-bottom:0;padding-bottom:64px}#certs .badges{margin-top:-46px;position:relative;z-index:2}#certs .seal{background:var(--bg)}</style>
+  <div class="wrap">
+    <div class="banner b-rose">
+      <span class="leaf" aria-hidden="true"></span>
+      <span class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8C5A54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></span>
+      <h2 class="grow" id="cert-title"><small>03 · CERTIFICATES</small>證照</h2>
+    </div>
+    <div class="badges">
+      <button class="badge" type="button" aria-expanded="false" style="color:#4E6334"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M6 20V10l4 3V9l4 3V6l4 3v11"/></svg></span><b style="color:var(--text)">碳盤查</b><span>組織溫室氣體</span><svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bmore" hidden>盤點組織營運產生的溫室氣體排放，檢查數據與計算是否可靠。</span></button>
+      <button class="badge" type="button" aria-expanded="false" style="color:#8A6A1F"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-4 3-6 6-10z"/></svg></span><b style="color:var(--text)">碳足跡</b><span>產品生命週期</span><svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bmore" hidden>計算一項產品從原料、製造到廢棄的碳排放，並查核過程。</span></button>
+      <button class="badge" type="button" aria-expanded="false" style="color:#6E6152"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><b style="color:var(--text)">能源管理</b><span>能源使用與績效</span><svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bmore" hidden>檢視能源使用情形與節能績效，找出改善機會。</span></button>
+      <button class="badge" type="button" aria-expanded="false" style="color:#8C5A54"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/></svg></span><b style="color:var(--text)">職業安全</b><span>職場安全衛生</span><svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bmore" hidden>檢視職場安全衛生管理是否落實，降低工作風險。</span></button>
+      <button class="badge" type="button" aria-expanded="false" style="color:#4F6A8A"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></span><b style="color:var(--text)">Gemini Certified Educator</b><span>AI 教學應用</span><svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bmore" hidden>Google 為教育工作者提供的 Gemini 認證，著重把生成式 AI 用在教學與工作上。</span></button>
+    </div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="contact-title" style="padding-top:40px">
+  <div class="wrap">
+    <div class="contact with-wing">
+      <img class="wing" src="../../images/clair-ear-v26.jpg" alt="" width="555" height="802" loading="lazy">
+      <div>
+        <h2 id="contact-title">一起聊聊合作</h2>
+        <p>歡迎聊聊專案管理、ESG 資料與 AI 工具的合作。</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/zsstpe-hub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.7c0 5.4 3.3 6.6 6.4 7A3.4 3.4 0 0 0 9 18.1V22"/></svg>
+          GitHub</a>
+        <button class="btn ghost" type="button" id="copyBtn">複製作品集網址</button>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Clair · 以 AI 協作製作，發布於 GitHub Pages</footer>
+<dialog class="layer" id="layer" aria-labelledby="layerTitle">
+  <div class="lhead">
+    <div><span class="num" id="layerNum"></span><h3 id="layerTitle"></h3></div>
+    <button class="btn icon" type="button" id="layerClose" aria-label="關閉">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="lbody" id="layerBody"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeBtn'), icon=document.getElementById('themeIcon');
+  var moon='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+  var sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  function setTheme(t){root.setAttribute('data-theme',t);var d=t==='dark';btn.setAttribute('aria-pressed',d);btn.setAttribute('aria-label',d?'切換淺色模式':'切換深色模式');icon.innerHTML=d?sun:moon;try{localStorage.setItem('clair-theme-v25',t)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('clair-theme-v25')}catch(e){}
+  setTheme(saved||'dark');
+  btn.addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});
+
+  var chips=document.querySelectorAll('.chip'), cards=document.querySelectorAll('.card');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    var f=c.getAttribute('data-filter');
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+    cards.forEach(function(card){card.hidden=!(f==='all'||card.getAttribute('data-cat')===f)});
+  })});
+
+  var layer=document.getElementById('layer');
+  document.querySelectorAll('.more').forEach(function(b){b.addEventListener('click',function(){
+    var card=b.closest('.card');
+    document.getElementById('layerNum').textContent=card.querySelector('.num').textContent;
+    document.getElementById('layerTitle').textContent=card.querySelector('h3').textContent;
+    document.getElementById('layerBody').innerHTML=document.getElementById(b.getAttribute('data-detail')).innerHTML;
+    if(layer.showModal){layer.showModal()}else{layer.setAttribute('open','')}
+  })});
+  document.getElementById('layerClose').addEventListener('click',function(){layer.close()});
+  layer.addEventListener('click',function(e){if(e.target===layer)layer.close()});
+  document.querySelectorAll('.badge').forEach(function(t){t.addEventListener('click',function(){
+    var open=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',!open);t.querySelector('.bmore').hidden=open;
+  })});
+
+  document.querySelectorAll('.tile').forEach(function(t){t.addEventListener('click',function(){
+    var open=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',!open);t.querySelector('.tmore').hidden=open;
+  })});
+
+  // snow
+  (function(){
+    var c=document.getElementById('snow'),x=c.getContext('2d'),flakes=[],w,h,run=true,mx=-999,my=-999;
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){mx=e.clientX;my=e.clientY}});
+    document.addEventListener('pointerleave',function(){mx=my=-999});
+    var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+    function size(){var r=window.devicePixelRatio||1;w=innerWidth;h=innerHeight;c.width=w*r;c.height=h*r;x.setTransform(r,0,0,r,0,0)}
+    function make(){var n=Math.round(Math.min(70,w/18));flakes=[];for(var i=0;i<n;i++)flakes.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+.8,s:Math.random()*.5+.25,d:Math.random()*Math.PI*2,a:Math.random()*Math.PI,spin:(Math.random()-.5)*.01})}
+    function col(){return 'rgba(255,255,255,.88)'}
+    function flake(R){
+      for(var i=0;i<6;i++){
+        x.rotate(Math.PI/3);
+        x.moveTo(0,0);x.lineTo(0,-R);
+        x.moveTo(0,-R*.5);x.lineTo(-R*.28,-R*.75);x.moveTo(0,-R*.5);x.lineTo(R*.28,-R*.75);
+        x.moveTo(0,-R*.78);x.lineTo(-R*.16,-R*.94);x.moveTo(0,-R*.78);x.lineTo(R*.16,-R*.94);
+      }
+    }
+    function draw(){x.clearRect(0,0,w,h);var lt=root.getAttribute('data-theme')!=='dark';x.lineCap='round';
+      flakes.forEach(function(f){var R=f.r*2.4+2.4;x.save();x.translate(f.x,f.y);x.rotate(f.a);
+        if(lt){x.beginPath();flake(R);x.strokeStyle='rgba(110,97,82,.55)';x.lineWidth=2.8;x.stroke()}
+        x.beginPath();flake(R);x.strokeStyle='rgba(255,255,255,'+(lt?1:.85)+')';x.lineWidth=1.2;x.stroke();
+        x.restore();})}
+    function step(){if(!run)return;flakes.forEach(function(f){f.d+=.01;f.a+=f.spin;f.y+=f.s;f.x+=Math.sin(f.d)*.3;var dx=f.x-mx,dy=f.y-my,dd=dx*dx+dy*dy;if(dd<6400){var k=(80-Math.sqrt(dd))/80*2.2;f.x+=dx/Math.sqrt(dd||1)*k;f.y+=dy/Math.sqrt(dd||1)*k}if(f.y>h+4){f.y=-4;f.x=Math.random()*w}});draw();requestAnimationFrame(step)}
+    function start(){run=!mq.matches&&!document.hidden;draw();if(run)requestAnimationFrame(step)}
+    size();make();start();
+    addEventListener('resize',function(){size();make();draw()});
+    document.addEventListener('visibilitychange',function(){run=false;setTimeout(start,50)});
+    if(mq.addEventListener)mq.addEventListener('change',function(){run=false;setTimeout(start,50)});
+    btn.addEventListener('click',draw);
+  })();
+
+  // pointer effects: only with a mouse, and not when motion is reduced
+  (function(){
+    var fine=window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!fine||calm)return;
+    document.body.classList.add('fx');
+    var g=document.getElementById('glow');
+    addEventListener('pointermove',function(e){g.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'});
+    document.querySelectorAll('.card').forEach(function(card){
+      card.addEventListener('pointermove',function(e){
+        var r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+        card.style.transform='perspective(800px) rotateX('+(-py*7)+'deg) rotateY('+(px*7)+'deg) translateY(-4px)';
+      });
+      card.addEventListener('pointerleave',function(){card.style.transform=''});
+    });
+  })();
+
+  var toast=document.getElementById('toast');
+  function show(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},1800)}
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=location.href.split('#')[0];
+    if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){show('已複製網址')},function(){show(url)})}else{show(url)}
+  });
+})();
+</script>
+</body>
+</html>
