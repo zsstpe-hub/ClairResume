@@ -541,8 +541,10 @@ body.fx .card{transition:transform .15s ease-out,box-shadow .25s;transform-style
     }
     function draw(){x.clearRect(0,0,w,h);var lt=root.getAttribute('data-theme')!=='dark';x.lineCap='round';
       flakes.forEach(function(f){var R=f.r*1.2+1.8;x.save();x.translate(f.x,f.y);x.rotate(f.a);
-        if(lt){x.beginPath();flake(R);x.strokeStyle='rgba(150,180,210,.6)';x.lineWidth=2.6;x.stroke();
-          x.beginPath();flake(R);x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=1.2;x.stroke()}
+        if(lt){x.shadowColor='rgba(0,0,0,.28)';x.shadowBlur=2.5;x.shadowOffsetX=1;x.shadowOffsetY=1;
+          x.beginPath();flake(R);x.strokeStyle='rgba(125,125,125,.5)';x.lineWidth=2.8;x.stroke();
+          x.shadowColor='rgba(0,0,0,0)';x.shadowBlur=0;x.shadowOffsetX=0;x.shadowOffsetY=0;
+          x.beginPath();flake(R);x.strokeStyle='rgba(255,255,255,.98)';x.lineWidth=1.2;x.stroke()}
         else{x.beginPath();flake(R);x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1;x.stroke()}
         x.restore();})}
     function step(){if(!run)return;flakes.forEach(function(f){f.d+=.01;f.a+=f.spin;f.y+=f.s;f.x+=Math.sin(f.d)*.3;var dx=f.x-mx,dy=f.y-my,dd=dx*dx+dy*dy;if(dd<6400){var k=(80-Math.sqrt(dd))/80*2.2;f.x+=dx/Math.sqrt(dd||1)*k;f.y+=dy/Math.sqrt(dd||1)*k}if(f.y>h+4){f.y=-4;f.x=Math.random()*w}});draw();requestAnimationFrame(step)}
