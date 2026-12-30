@@ -7,9 +7,9 @@
 <meta name="description" content="Clair 的個人作品集：軟體系統 PM、ESG 查證與 AI 應用。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@300;500;700;900&family=Huninn&family=Nunito:wght@300;600;900&display=swap" rel="stylesheet">
 <style>
-:root{
+:root{--round:'Zen Maru Gothic','Huninn','Nunito',sans-serif;
   --oat:#F4F0E8; --paper:#FBF8F1; --sage:#8A9A82; --sage-soft:#E3E8DC; --moss:#4E6334;
   --wood:#A89276; --wood-ink:#6E6152; --mustard:#D4A53A; --rose:#B5857F; --ink:#2F3830; --ink-2:#4A534B;
   --line:#D9D1C3; --card:#FFFDF8; --shadow:0 1px 2px rgba(47,56,48,.06),0 8px 24px rgba(47,56,48,.08);
@@ -30,7 +30,7 @@ a{color:var(--head)}
 /* nav */
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
-.logo{font-family:'Fraunces',serif;font-weight:800;font-size:24px;color:var(--head);text-decoration:none;letter-spacing:.02em}
+.logo{font-family:'Nunito','Zen Maru Gothic',sans-serif;font-weight:800;font-size:24px;color:var(--head);text-decoration:none;letter-spacing:.02em}
 .logo span{color:var(--mustard)}
 .navlinks{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 .navlinks a{color:var(--text-2);text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px}
@@ -46,21 +46,22 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:96px;align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.18em;color:var(--wood-ink);text-transform:uppercase}
 .eyebrow::before{content:"";width:28px;height:3px;background:var(--mustard);border-radius:2px}
-h1{font-family:'Fraunces','Noto Serif TC',serif;font-weight:800;font-size:clamp(64px,11vw,132px);line-height:.95;margin:16px 0 12px;color:var(--head);letter-spacing:-.01em}
-.role{font-family:'Noto Serif TC',serif;font-size:clamp(20px,2.6vw,28px);font-weight:700;margin:0 0 16px}
-.role em{font-style:normal;color:var(--mustard)}
+h1{font-family:'Nunito','Zen Maru Gothic','Huninn',sans-serif;font-weight:900;font-size:clamp(64px,11vw,132px);line-height:.95;margin:16px 0 12px;color:var(--head);letter-spacing:-.01em}
+.role{font-family:var(--round);font-size:clamp(18px,2.2vw,24px);font-weight:300;letter-spacing:.04em;margin:0 0 16px}
+.role em{font-style:normal;color:var(--mustard);font-weight:900}
+.role b{font-weight:700}
 .lead{color:var(--text-2);max-width:28em;margin:0 0 44px;text-wrap:pretty}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.art{position:relative;max-width:320px;justify-self:center;width:100%}
+.art{position:relative;max-width:360px;justify-self:center;width:100%;min-width:220px}
 .art svg{width:100%;height:100%}
 .facts{display:flex;gap:48px;flex-wrap:wrap;margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
 .facts div{font-size:14px;color:var(--text-2)}
-.facts strong{display:block;font-family:'Noto Serif TC',serif;font-size:20px;color:var(--text)}
+.facts strong{display:block;font-family:var(--round);font-weight:900;font-size:22px;color:var(--text)}
 
 section{padding:120px 0}
 .sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:32px}
-h2{font-family:'Noto Serif TC',serif;font-size:clamp(28px,4vw,40px);margin:0;color:var(--head);line-height:1.2}
-h2 small{display:block;font-family:'Noto Sans TC',sans-serif;font-size:13px;font-weight:500;letter-spacing:.2em;color:var(--wood-ink);margin-bottom:6px}
+h2{font-family:var(--round);font-weight:900;font-size:clamp(26px,3.6vw,38px);margin:0;color:var(--head);line-height:1.2}
+h2 small{display:block;font-family:'Nunito',var(--round);font-size:13px;font-weight:300;letter-spacing:.28em;color:var(--wood-ink);margin-bottom:6px}
 
 /* filters */
 .filters{display:flex;gap:8px;flex-wrap:wrap}
@@ -68,16 +69,16 @@ h2 small{display:block;font-family:'Noto Sans TC',sans-serif;font-size:13px;font
 .chip[aria-pressed="true"]{background:var(--head);color:var(--bg);border-color:var(--head)}
 
 /* cards */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px;max-width:860px;margin:0 auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
 .card:hover{transform:translateY(-4px)}
 .card[hidden]{display:none}
 .thumb{aspect-ratio:16/10;display:block}
 .thumb svg{width:100%;height:100%;display:block}
-.card-body{padding:28px 28px 30px;display:flex;flex-direction:column;gap:10px;flex:1}
-.num{font-family:'Fraunces',serif;font-size:14px;color:var(--wood-ink);letter-spacing:.1em}
-h3{font-family:'Noto Serif TC',serif;font-size:21px;margin:0;line-height:1.35}
-.card p{margin:0;color:var(--text-2);font-size:15px}
+.card-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.num{font-family:'Nunito','Zen Maru Gothic',sans-serif;font-size:14px;color:var(--wood-ink);letter-spacing:.1em}
+h3{font-family:var(--round);font-weight:500;font-size:19px;margin:0;line-height:1.35}
+.card p{margin:0;color:var(--text-2);font-size:14px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px}
 .tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--panel);color:var(--text-2)}
 .more{font:inherit;font-size:15px;cursor:pointer;margin-top:auto;align-self:flex-start;min-height:44px;background:none;border:none;color:var(--head);font-weight:700;padding:8px 0;display:inline-flex;align-items:center;gap:6px}
@@ -103,7 +104,7 @@ h3{font-family:'Noto Serif TC',serif;font-size:21px;margin:0;line-height:1.35}
 /* versions */
 .timeline{list-style:none;margin:0;padding:0;display:grid;gap:18px;max-width:760px}
 .timeline li{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
-.ver{font-family:'Fraunces',serif;font-weight:800;color:var(--head);font-size:20px}
+.ver{font-family:'Nunito','Zen Maru Gothic',sans-serif;font-weight:800;color:var(--head);font-size:20px}
 .timeline .now{font-size:13px;background:var(--mustard);color:#2F3830;padding:2px 10px;border-radius:999px;font-weight:700}
 
 /* contact */
@@ -126,7 +127,7 @@ footer{padding:32px 0 48px;color:var(--text-2);font-size:14px;text-align:center}
 .art .tagline{position:absolute;left:-6%;bottom:12%;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;box-shadow:var(--shadow);font-weight:700}
 
 /* banners */
-.banner{display:flex;align-items:center;gap:22px;border-radius:28px;padding:28px 32px;margin-bottom:56px;position:relative;overflow:hidden;flex-wrap:wrap}
+.banner{display:flex;align-items:center;gap:22px;border-radius:28px;padding:24px 30px;margin-bottom:72px;position:relative;overflow:hidden;flex-wrap:wrap}
 .banner .ico{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.55);flex:none}
 .banner h2{margin:0}
 .banner .grow{flex:1;min-width:200px}
@@ -141,18 +142,18 @@ footer{padding:32px 0 48px;color:var(--text-2);font-size:14px;text-align:center}
 [data-theme="dark"] .banner h2{color:var(--head)}[data-theme="dark"] .banner h2 small{color:var(--wood-ink)}
 
 /* tiles */
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
-.tile{font:inherit;text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px;color:var(--text);box-shadow:var(--shadow);transition:transform .2s,background .2s;min-height:150px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;max-width:860px;margin:0 auto}
+.tile{font:inherit;text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:10px;color:var(--text);box-shadow:var(--shadow);transition:transform .2s,background .2s;min-height:0}
 .tile:hover{transform:translateY(-3px)}
 .tile .ti{width:44px;height:44px;border-radius:14px;display:grid;place-items:center}
-.tile b{font-family:'Noto Serif TC',serif;font-size:18px}
+.tile b{font-family:var(--round);font-weight:700;font-size:17px}
 .tile .tdesc{color:var(--text-2);font-size:14px}
 .tile[aria-expanded="true"]{background:var(--panel)}
 .tile .tmore{font-size:14px;color:var(--text-2);border-top:1px dashed var(--line);padding-top:8px}
-.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:32px;max-width:860px;margin:0 auto}
 .badge{box-shadow:none!important;background:transparent;border:none;border-radius:22px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:var(--shadow)}
 .seal{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;border:2px dashed currentColor}
-.badge b{font-family:'Noto Serif TC',serif;font-size:17px}
+.badge b{font-family:var(--round);font-weight:700;font-size:16px}
 .badge span{font-size:13px;color:var(--text-2)}
 .toolrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .toolrow .chip{background:var(--card)}
@@ -160,13 +161,14 @@ footer{padding:32px 0 48px;color:var(--text-2);font-size:14px;text-align:center}
 /* images */
 .logo{display:inline-flex;align-items:center;gap:10px}
 .logo img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--mustard)}
-.photo-frame.has-img{border:none;background:none}
+.photo-frame.has-img{display:block;border:none;background:none;aspect-ratio:auto}
+.photo-frame.has-img img{position:static;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .forest{padding:0}
 .forest figure{margin:0;position:relative;height:clamp(340px,50vw,560px);overflow:hidden}
 .forest img{width:100%;height:100%;object-fit:cover;object-position:54% 25%;display:block}
 .forest figcaption{position:absolute;left:0;right:0;bottom:0;padding:120px 0 48px;background:linear-gradient(rgba(30,36,31,0),rgba(30,36,31,.72));color:#F4F0E8}
 .forest .eyebrow{color:#E3E8DC}
-.forest p{font-family:'Noto Serif TC',serif;font-size:clamp(24px,3.4vw,38px);font-weight:700;margin:10px 0 0;line-height:1.35;max-width:14em}
+.forest p{font-family:var(--round);font-size:clamp(24px,3.4vw,40px);font-weight:300;letter-spacing:.06em;margin:10px 0 0;line-height:1.35;max-width:14em}
 .contact.with-wing{grid-template-columns:200px minmax(0,1fr);gap:48px}
 .contact .wing{width:100%;height:100%;min-height:260px;object-fit:cover;border-radius:120px 120px 20px 20px;display:block}
 .contact .cta{margin-top:28px}
@@ -183,6 +185,17 @@ dialog.layer::backdrop{background:rgba(35,42,36,.45);backdrop-filter:blur(4px)}
 .badge .bmore{font-size:14px;color:var(--text-2);max-width:16em;line-height:1.6}
 .badge[aria-expanded="true"] .seal{border-style:solid}
 
+/* snow */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+nav,header,main,footer{position:relative;z-index:1}
+nav{position:sticky;z-index:5}
+
+/* pointer effects (desktop only) */
+#glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(212,165,58,.16),rgba(212,165,58,0) 65%);opacity:0;transition:opacity .4s}
+[data-theme="dark"] #glow{background:radial-gradient(circle,rgba(201,211,190,.14),rgba(201,211,190,0) 65%)}
+body.fx #glow{opacity:1}
+body.fx .card{transition:transform .15s ease-out,box-shadow .25s;transform-style:preserve-3d;will-change:transform}
+
 /* reveal */
 .reveal{animation:rise .7s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
@@ -192,7 +205,7 @@ dialog.layer::backdrop{background:rgba(35,42,36,.45);backdrop-filter:blur(4px)}
 @media (max-width:900px){
   .hero{padding:72px 0 72px}
   .hero .wrap{grid-template-columns:1fr;gap:24px}
-  .art{max-width:240px;order:-1}
+  .art{max-width:260px;order:-1}
   .grid{grid-template-columns:1fr 1fr}
   .split,.contact{grid-template-columns:1fr}
   .tiles,.badges{grid-template-columns:1fr 1fr}
@@ -203,7 +216,7 @@ dialog.layer::backdrop{background:rgba(35,42,36,.45);backdrop-filter:blur(4px)}
 @media (max-width:600px){
   .wrap{padding:0 22px}
   .navlinks a{display:none}
-  .grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr;max-width:360px;gap:40px}
   section{padding:80px 0}
   .skill{grid-template-columns:1fr;gap:2px}
   .banner{padding:18px}
@@ -215,11 +228,13 @@ dialog.layer::backdrop{background:rgba(35,42,36,.45);backdrop-filter:blur(4px)}
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div>
 <a class="skip" href="#works">跳到作品</a>
 
 <nav aria-label="主選單">
   <div class="wrap">
-    <a class="logo" href="#top"><img src="images/clair-avatar.jpg" alt="" width="34" height="34">Clair<span>.</span></a>
+    <a class="logo" href="#top"><img src="images/clair-avatar.jpg?v=2.4" alt="" width="34" height="34">Clair<span>.</span></a>
     <div class="navlinks">
       <a href="#works">作品</a>
       <a href="#about">能力</a>
@@ -238,7 +253,7 @@ dialog.layer::backdrop{background:rgba(35,42,36,.45);backdrop-filter:blur(4px)}
     <div class="reveal">
       <span class="eyebrow">Portfolio · 2026</span>
       <h1>Clair</h1>
-      <p class="role">軟體系統 PM <em>×</em> ESG 查證 <em>×</em> AI 應用</p>
+      <p class="role"><b>軟體系統 PM</b> <em>×</em> ESG 查證 <em>×</em> <b>AI 應用</b></p>
       <p class="lead">十年以上軟體系統專案管理經驗，持有多張國際 ESG 內部查證員證書。現在把 RAG、LLM 微調與影像辨識做成真的能用的工具，讓永續資料更好查、更好懂。</p>
       <div class="cta">
         <a class="btn solid" href="#works">看作品
@@ -255,7 +270,7 @@ dialog.layer::backdrop{background:rgba(35,42,36,.45);backdrop-filter:blur(4px)}
     <div class="art">
       <span class="sun" aria-hidden="true"></span>
       <div class="photo-frame has-img" id="photo">
-        <img src="images/clair-portrait.jpg" alt="Clair 的形象插畫：長金髮、尖耳朵的精靈女孩半身像" width="560" height="784">
+        <img src="images/clair-portrait.jpg?v=2.4" alt="Clair 的形象插畫：長金髮、尖耳朵的精靈女孩半身像" width="560" height="784">
       </div>
     </div>
   </div>
@@ -301,7 +316,7 @@ dialog.layer::backdrop{background:rgba(35,42,36,.45);backdrop-filter:blur(4px)}
 
       <article class="card" data-cat="llm">
         <div class="thumb" aria-hidden="true">
-          <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#F1E6CC"/><rect x="36" y="40" width="150" height="40" rx="18" fill="#FBF8F1" stroke="#A89276" stroke-width="2"/><rect x="52" y="56" width="90" height="8" rx="4" fill="#D9D1C3"/><rect x="134" y="94" width="150" height="40" rx="18" fill="#4E6334"/><rect x="150" y="110" width="110" height="8" rx="4" fill="#C9D3BE"/><rect x="36" y="148" width="120" height="30" rx="14" fill="#FBF8F1" stroke="#A89276" stroke-width="2"/><rect x="52" y="160" width="60" height="6" rx="3" fill="#D4A53A"/><path d="M228 150 l10 22 l10 -12 l10 18" fill="none" stroke="#B5857F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="250" y="60" font-size="15" fill="#6E6152" font-family="Fraunces">SFT → DPO</text></svg>
+          <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#F1E6CC"/><rect x="36" y="40" width="150" height="40" rx="18" fill="#FBF8F1" stroke="#A89276" stroke-width="2"/><rect x="52" y="56" width="90" height="8" rx="4" fill="#D9D1C3"/><rect x="134" y="94" width="150" height="40" rx="18" fill="#4E6334"/><rect x="150" y="110" width="110" height="8" rx="4" fill="#C9D3BE"/><rect x="36" y="148" width="120" height="30" rx="14" fill="#FBF8F1" stroke="#A89276" stroke-width="2"/><rect x="52" y="160" width="60" height="6" rx="3" fill="#D4A53A"/><path d="M228 150 l10 22 l10 -12 l10 18" fill="none" stroke="#B5857F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="250" y="60" font-size="15" fill="#6E6152" font-family="Nunito">SFT → DPO</text></svg>
         </div>
         <div class="card-body">
           <span class="num">02 · LLM</span>
@@ -348,7 +363,7 @@ dialog.layer::backdrop{background:rgba(35,42,36,.45);backdrop-filter:blur(4px)}
 
 <section class="forest" aria-label="形象插畫">
   <figure>
-    <img src="images/clair-forest.jpg" alt="Clair 的形象插畫：穿綠色長袍、背著透明翅膀的精靈站在森林小徑" width="1240" height="600" loading="lazy">
+    <img src="images/clair-forest.jpg?v=2.4" alt="Clair 的形象插畫：穿綠色長袍、背著透明翅膀的精靈站在森林小徑" width="1240" height="600" loading="lazy">
     <figcaption><div class="wrap"><span class="eyebrow">Clair · 2026</span><p>把 AI 用在永續上</p></div></figcaption>
   </figure>
 </section>
@@ -391,13 +406,14 @@ dialog.layer::backdrop{background:rgba(35,42,36,.45);backdrop-filter:blur(4px)}
     <div class="banner b-rose">
       <span class="leaf" aria-hidden="true"></span>
       <span class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8C5A54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></span>
-      <h2 class="grow" id="cert-title"><small>03 · CERTIFICATES</small>國際 ESG 內部查證員</h2>
+      <h2 class="grow" id="cert-title"><small>03 · CERTIFICATES</small>證照</h2>
     </div>
     <div class="badges">
       <button class="badge" type="button" aria-expanded="false" style="color:#4E6334"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M6 20V10l4 3V9l4 3V6l4 3v11"/></svg></span><b style="color:var(--text)">碳盤查</b><span>組織溫室氣體</span><span class="bmore" hidden>盤點組織營運產生的溫室氣體排放，檢查數據與計算是否可靠。</span></button>
       <button class="badge" type="button" aria-expanded="false" style="color:#8A6A1F"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-4 3-6 6-10z"/></svg></span><b style="color:var(--text)">碳足跡</b><span>產品生命週期</span><span class="bmore" hidden>計算一項產品從原料、製造到廢棄的碳排放，並查核過程。</span></button>
       <button class="badge" type="button" aria-expanded="false" style="color:#6E6152"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><b style="color:var(--text)">能源管理</b><span>能源使用與績效</span><span class="bmore" hidden>檢視能源使用情形與節能績效，找出改善機會。</span></button>
       <button class="badge" type="button" aria-expanded="false" style="color:#8C5A54"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/></svg></span><b style="color:var(--text)">職業安全</b><span>職場安全衛生</span><span class="bmore" hidden>檢視職場安全衛生管理是否落實，降低工作風險。</span></button>
+      <button class="badge" type="button" aria-expanded="false" style="color:#4F6A8A"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></span><b style="color:var(--text)">Gemini Certified Educator</b><span>AI 教學應用</span><span class="bmore" hidden>Google 為教育工作者提供的 Gemini 認證，著重把生成式 AI 用在教學與工作上。</span></button>
     </div>
   </div>
 </section>
@@ -410,12 +426,13 @@ dialog.layer::backdrop{background:rgba(35,42,36,.45);backdrop-filter:blur(4px)}
       <h2 class="grow" id="ver-title"><small>04 · VERSIONS</small>版本紀錄</h2>
     </div>
     <ol class="timeline">
-      <li><span class="ver">v2.3</span><span class="desc">第二層可點開：作品詳情視窗、能力與證照點開說明，RWD 調整</span><span class="now">目前版本</span></li>
+      <li><span class="ver">v2.4</span><span class="desc">圓體標題、小雪花背景、滑鼠互動（卡片微傾斜、柔光、吹開雪花）、卡片縮小、新增 Gemini 認證、修正首頁插畫</span><span class="now">目前版本</span></li>
+      <li><span class="ver">v2.3</span><span class="desc">第二層可點開：作品詳情視窗、能力與證照點開說明，RWD 調整</span><a class="btn" href="versions/v2.3/">開啟</a></li>
       <li><span class="ver">v2.2</span><span class="desc">加入形象插畫：半身像、森林全身橫幅、翅膀細節、頭像</span><a class="btn" href="versions/v2.2/">開啟</a></li>
-      <li><span class="ver">v2.1</span><span class="desc">北歐風橫幅與卡片、大量留白、加入照片位置</span><a class="btn" href="versions/v2.1/">開啟</a></li>
+      <li><span class="ver">v2.1</span><span class="desc">色塊橫幅與卡片、大量留白、加入照片位置</span><a class="btn" href="versions/v2.1/">開啟</a></li>
       <li><span class="ver">v2.0</span><span class="desc">設計感作品集：三張作品卡、篩選、深色模式、手機版</span><a class="btn" href="versions/v2.0/">開啟</a></li>
       <li><span class="ver">v1.1</span><span class="desc">一頁式履歷，姓名改為「Clair的履歷範本」</span><a class="btn" href="versions/v1.1/">開啟</a></li>
-      <li><span class="ver">v1.0</span><span class="desc">北歐風一頁式履歷範本（A4）</span><a class="btn" href="versions/v1.0/">開啟</a></li>
+      <li><span class="ver">v1.0</span><span class="desc">一頁式履歷範本（A4）</span><a class="btn" href="versions/v1.0/">開啟</a></li>
     </ol>
   </div>
 </section>
@@ -423,7 +440,7 @@ dialog.layer::backdrop{background:rgba(35,42,36,.45);backdrop-filter:blur(4px)}
 <section id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <div class="contact with-wing">
-      <img class="wing" src="images/clair-wing.jpg" alt="" width="400" height="597" loading="lazy">
+      <img class="wing" src="images/clair-wing.jpg?v=2.4" alt="" width="400" height="597" loading="lazy">
       <div>
         <h2 id="contact-title">一起聊聊合作</h2>
         <p>歡迎聊聊專案管理、ESG 資料與 AI 工具的合作。</p>
@@ -485,6 +502,42 @@ dialog.layer::backdrop{background:rgba(35,42,36,.45);backdrop-filter:blur(4px)}
   document.querySelectorAll('.tile').forEach(function(t){t.addEventListener('click',function(){
     var open=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',!open);t.querySelector('.tmore').hidden=open;
   })});
+
+  // snow
+  (function(){
+    var c=document.getElementById('snow'),x=c.getContext('2d'),flakes=[],w,h,run=true,mx=-999,my=-999;
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){mx=e.clientX;my=e.clientY}});
+    document.addEventListener('pointerleave',function(){mx=my=-999});
+    var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+    function size(){var r=window.devicePixelRatio||1;w=innerWidth;h=innerHeight;c.width=w*r;c.height=h*r;x.setTransform(r,0,0,r,0,0)}
+    function make(){var n=Math.round(Math.min(70,w/18));flakes=[];for(var i=0;i<n;i++)flakes.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+.8,s:Math.random()*.5+.25,d:Math.random()*Math.PI*2})}
+    function col(){return root.getAttribute('data-theme')==='dark'?'rgba(255,255,255,.75)':'rgba(138,154,130,.55)'}
+    function draw(){x.clearRect(0,0,w,h);x.fillStyle=col();flakes.forEach(function(f){x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()})}
+    function step(){if(!run)return;flakes.forEach(function(f){f.d+=.01;f.y+=f.s;f.x+=Math.sin(f.d)*.3;var dx=f.x-mx,dy=f.y-my,dd=dx*dx+dy*dy;if(dd<6400){var k=(80-Math.sqrt(dd))/80*2.2;f.x+=dx/Math.sqrt(dd||1)*k;f.y+=dy/Math.sqrt(dd||1)*k}if(f.y>h+4){f.y=-4;f.x=Math.random()*w}});draw();requestAnimationFrame(step)}
+    function start(){run=!mq.matches&&!document.hidden;draw();if(run)requestAnimationFrame(step)}
+    size();make();start();
+    addEventListener('resize',function(){size();make();draw()});
+    document.addEventListener('visibilitychange',function(){run=false;setTimeout(start,50)});
+    if(mq.addEventListener)mq.addEventListener('change',function(){run=false;setTimeout(start,50)});
+    btn.addEventListener('click',draw);
+  })();
+
+  // pointer effects: only with a mouse, and not when motion is reduced
+  (function(){
+    var fine=window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!fine||calm)return;
+    document.body.classList.add('fx');
+    var g=document.getElementById('glow');
+    addEventListener('pointermove',function(e){g.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'});
+    document.querySelectorAll('.card').forEach(function(card){
+      card.addEventListener('pointermove',function(e){
+        var r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+        card.style.transform='perspective(800px) rotateX('+(-py*7)+'deg) rotateY('+(px*7)+'deg) translateY(-4px)';
+      });
+      card.addEventListener('pointerleave',function(){card.style.transform=''});
+    });
+  })();
 
   var toast=document.getElementById('toast');
   function show(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},1800)}
