@@ -529,7 +529,7 @@ body.fx .card{transition:transform .15s ease-out,box-shadow .25s;transform-style
     document.addEventListener('pointerleave',function(){mx=my=-999});
     var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
     function size(){var r=window.devicePixelRatio||1;w=innerWidth;h=innerHeight;c.width=w*r;c.height=h*r;x.setTransform(r,0,0,r,0,0)}
-    function make(){var n=Math.round(Math.min(40,w/30));flakes=[];for(var i=0;i<n;i++)flakes.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+.8,s:Math.random()*.5+.25,d:Math.random()*Math.PI*2,a:Math.random()*Math.PI,spin:(Math.random()-.5)*.01})}
+    function make(){var n=Math.round(Math.min(40,w/30));flakes=[];for(var i=0;i<n;i++)flakes.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+.8,s:Math.random()*.5+.25,d:Math.random()*Math.PI*2,a:Math.random()*Math.PI,spin:(Math.random()-.5)*.01,c:Math.random()<.5})}
     function col(){return 'rgba(255,255,255,.88)'}
     function flake(R){
       for(var i=0;i<6;i++){
@@ -541,8 +541,9 @@ body.fx .card{transition:transform .15s ease-out,box-shadow .25s;transform-style
     }
     function draw(){x.clearRect(0,0,w,h);var lt=root.getAttribute('data-theme')!=='dark';x.lineCap='round';
       flakes.forEach(function(f){var R=f.r*1.2+1.8;x.save();x.translate(f.x,f.y);x.rotate(f.a);
-        if(lt){x.beginPath();flake(R);x.strokeStyle='rgba(110,97,82,.28)';x.lineWidth=2.4;x.stroke()}
-        x.beginPath();flake(R);x.strokeStyle='rgba(255,255,255,'+(lt?.85:.5)+')';x.lineWidth=1;x.stroke();
+        x.beginPath();flake(R);
+        if(lt){x.strokeStyle=f.c?'rgba(127,149,168,.6)':'rgba(122,140,112,.6)';x.lineWidth=1.5}else{x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1}
+        x.stroke();
         x.restore();})}
     function step(){if(!run)return;flakes.forEach(function(f){f.d+=.01;f.a+=f.spin;f.y+=f.s;f.x+=Math.sin(f.d)*.3;var dx=f.x-mx,dy=f.y-my,dd=dx*dx+dy*dy;if(dd<6400){var k=(80-Math.sqrt(dd))/80*2.2;f.x+=dx/Math.sqrt(dd||1)*k;f.y+=dy/Math.sqrt(dd||1)*k}if(f.y>h+4){f.y=-4;f.x=Math.random()*w}});draw();requestAnimationFrame(step)}
     function start(){run=!mq.matches&&!document.hidden;draw();if(run)requestAnimationFrame(step)}
