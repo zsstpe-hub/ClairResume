@@ -69,7 +69,7 @@ h2 small{display:block;font-family:'Nunito',var(--round);font-size:13px;font-wei
 .chip[aria-pressed="true"]{background:var(--head);color:var(--bg);border-color:var(--head)}
 
 /* cards */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px;max-width:860px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px;max-width:760px;margin:0 auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
 .card:hover{transform:translateY(-4px)}
 .card[hidden]{display:none}
@@ -87,6 +87,7 @@ h3{font-family:var(--round);font-weight:500;font-size:19px;margin:0;line-height:
 .detail{border-top:1px dashed var(--line);padding-top:12px;font-size:15px;color:var(--text-2)}
 .detail ul{margin:0;padding-left:18px}
 .detail li{margin-bottom:4px}
+.flow{margin:0 0 10px;font-weight:700;color:var(--head);font-size:15px;line-height:1.6}
 
 /* about / skills */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
@@ -301,6 +302,7 @@ body.fx .card{transition:transform .15s ease-out,box-shadow .25s;transform-style
       <h2 class="grow" id="works-title"><small>01 · SELECTED WORKS</small>精選作品</h2>
       <div class="filters" role="group" aria-label="依類型篩選作品">
         <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-filter="data" aria-pressed="false">資料分析</button>
         <button class="chip" type="button" data-filter="rag" aria-pressed="false">RAG 問答</button>
         <button class="chip" type="button" data-filter="llm" aria-pressed="false">LLM 微調</button>
         <button class="chip" type="button" data-filter="vision" aria-pressed="false">影像辨識</button>
@@ -308,6 +310,37 @@ body.fx .card{transition:transform .15s ease-out,box-shadow .25s;transform-style
     </div>
 
     <div class="grid">
+      <article class="card" data-cat="data">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#DDE7EE"/><circle cx="276" cy="38" r="40" fill="#F3D98C" opacity=".65"/><path d="M0 172 Q90 152 170 168 T320 160 V200 H0Z" fill="#C3D4DF"/>
+          <path d="M70 112 C96 112 96 112 118 112 M168 112 C190 112 190 112 212 112" stroke="#6E6152" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>
+          <g transform="translate(22 76)"><ellipse cx="24" cy="10" rx="24" ry="9" fill="#FFFDF6" stroke="#4E6334" stroke-width="2.5"/><path d="M0 10 V58 Q24 70 48 58 V10" fill="#FFFDF6" stroke="#4E6334" stroke-width="2.5"/><path d="M0 26 Q24 36 48 26 M0 42 Q24 52 48 42" stroke="#7FA36E" stroke-width="2.5" fill="none"/><circle cx="16" cy="34" r="2.4" fill="#2F3830"/><circle cx="32" cy="34" r="2.4" fill="#2F3830"/><path d="M20 40 q4 3 8 0" stroke="#2F3830" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+          <g transform="translate(118 74)"><path d="M0 0 H50 L32 30 V58 L18 64 V30Z" fill="#B5857F" stroke="#6E6152" stroke-width="2.5" stroke-linejoin="round"/><circle cx="12" cy="-10" r="4" fill="#E07A5F"/><circle cx="26" cy="-16" r="3" fill="#D4A53A"/><circle cx="38" cy="-8" r="4" fill="#7FA36E"/><path d="M25 72 l3 6 6 2 -6 2 -3 6 -3 -6 -6 -2 6 -2z" fill="#FFFDF6"/></g>
+          <g transform="translate(212 70)"><rect width="74" height="64" rx="14" fill="#FFFDF6" stroke="#4E6334" stroke-width="2.5"/><rect x="12" y="38" width="10" height="16" rx="3" fill="#D4A53A"/><rect x="28" y="28" width="10" height="26" rx="3" fill="#E07A5F"/><rect x="44" y="16" width="10" height="38" rx="3" fill="#7FA36E"/><path d="M12 30 L30 20 L46 12 L62 6" stroke="#8FB0C9" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="62" cy="6" r="4" fill="#8FB0C9"/></g>
+          <g transform="translate(250 136)"><path d="M10 0 C22 6 24 22 18 34 H2 C-4 22 -2 6 10 0Z" fill="#E07A5F"/><circle cx="10" cy="15" r="5" fill="#FFFDF6" stroke="#6E6152" stroke-width="2"/><path d="M4 34 l6 12 6 -12" fill="#F3D98C"/><path d="M-4 26 l6 -4 v10z M24 26 l-6 -4 v10z" fill="#4E6334"/></g>
+          <g transform="translate(26 28)"><rect width="104" height="26" rx="13" fill="#4E6334"/><text x="52" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#F4F0E8" font-family="Nunito,sans-serif">End-to-End</text></g>
+          <path d="M196 34 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#D4A53A"/><path d="M92 160 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z" fill="#FFFDF6"/></svg>
+        </div>
+        <div class="card-body">
+          <span class="num">01 · DATA</span>
+          <h3>端到端資料分析與機器學習</h3>
+          <p>從資料蒐集、清理、模型訓練驗證，到部署成可用的應用，整條流程自己完成。</p>
+          <div class="tags"><span class="tag">pandas</span><span class="tag">XGBoost</span><span class="tag">LightGBM</span><span class="tag">Streamlit</span></div>
+          <button class="more" type="button" aria-haspopup="dialog" data-detail="d4">看詳情
+            <svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="detail" id="d4" hidden>
+            <p class="flow">蒐集 → 清理 → 特徵分析 → 訓練驗證 → 部署應用</p>
+            <ul>
+              <li>製程良率：半導體製程資料清理，用相關矩陣、VIF 共線性檢查與特徵重要度找出影響良率的因子</li>
+              <li>設備故障預測：AI4I 設備資料，以 XGBoost、LightGBM 建模比較</li>
+              <li>白酒品質：XGBoost、LightGBM 與融合模型比較，依誤判成本設定判斷門檻，再用 KMeans、GMM、DBSCAN 分群對照</li>
+              <li>部署應用：台灣空氣品質觀測台、永續發展年報問答部署到 Streamlit Cloud，另做 FastMCP 製程工具</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
       <article class="card" data-cat="rag">
         <div class="thumb" aria-hidden="true">
           <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#DCE8D6"/><circle cx="270" cy="40" r="46" fill="#F3D98C" opacity=".7"/><path d="M0 170 Q80 150 160 168 T320 160 V200 H0Z" fill="#B9CDAE"/>
@@ -318,7 +351,7 @@ body.fx .card{transition:transform .15s ease-out,box-shadow .25s;transform-style
           <path d="M288 110 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#D4A53A"/><path d="M30 120 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z" fill="#FFFDF6"/></svg>
         </div>
         <div class="card-body">
-          <span class="num">01 · RAG</span>
+          <span class="num">02 · RAG</span>
           <h3>永續發展年報智慧問答</h3>
           <p>把國家永續發展年報變成可以直接發問的助理，答案附上出處段落。</p>
           <div class="tags"><span class="tag">RAG</span><span class="tag">Streamlit</span><span class="tag">LINE</span></div>
@@ -346,7 +379,7 @@ body.fx .card{transition:transform .15s ease-out,box-shadow .25s;transform-style
           <path d="M100 28 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFFDF6"/></svg>
         </div>
         <div class="card-body">
-          <span class="num">02 · LLM</span>
+          <span class="num">03 · LLM</span>
           <h3>稽核問答聊天機器人</h3>
           <p>用稽核題庫微調小型語言模型，比較微調前後回答品質。</p>
           <div class="tags"><span class="tag">SFT</span><span class="tag">DPO</span><span class="tag">Gradio</span></div>
@@ -374,7 +407,7 @@ body.fx .card{transition:transform .15s ease-out,box-shadow .25s;transform-style
           <path d="M248 96 c-6 -8 -18 0 -10 9 l10 9 10 -9 c8 -9 -4 -17 -10 -9z" fill="#E07A5F"/></svg>
         </div>
         <div class="card-body">
-          <span class="num">03 · VISION</span>
+          <span class="num">04 · VISION</span>
           <h3>流浪貓剪耳（TNR）辨識</h3>
           <p>三人小組專題：用影像辨識找出已結紮的剪耳標記，並連結 ESG 議題。</p>
           <div class="tags"><span class="tag">YOLO</span><span class="tag">ESG</span></div>
