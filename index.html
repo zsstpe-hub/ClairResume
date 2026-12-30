@@ -23,7 +23,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans TC',system-ui,sans-serif;font-size:16px;line-height:1.7;transition:background .3s,color .3s}
 a{color:var(--head)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 32px}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--card);padding:8px 12px;z-index:10}
 :focus-visible{outline:3px solid var(--mustard);outline-offset:2px;border-radius:6px}
 
@@ -42,22 +42,22 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .btn.icon{width:44px;padding:0;justify-content:center}
 
 /* hero */
-.hero{position:relative;overflow:hidden;padding:88px 0 72px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero{position:relative;overflow:hidden;padding:140px 0 120px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:96px;align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.18em;color:var(--wood-ink);text-transform:uppercase}
 .eyebrow::before{content:"";width:28px;height:3px;background:var(--mustard);border-radius:2px}
 h1{font-family:'Fraunces','Noto Serif TC',serif;font-weight:800;font-size:clamp(64px,11vw,132px);line-height:.95;margin:16px 0 12px;color:var(--head);letter-spacing:-.01em}
 .role{font-family:'Noto Serif TC',serif;font-size:clamp(20px,2.6vw,28px);font-weight:700;margin:0 0 16px}
 .role em{font-style:normal;color:var(--mustard)}
-.lead{color:var(--text-2);max-width:34em;margin:0 0 28px;text-wrap:pretty}
+.lead{color:var(--text-2);max-width:28em;margin:0 0 44px;text-wrap:pretty}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.art{position:relative;aspect-ratio:1/1;max-width:440px;justify-self:center;width:100%}
+.art{position:relative;max-width:320px;justify-self:center;width:100%}
 .art svg{width:100%;height:100%}
-.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.facts{display:flex;gap:48px;flex-wrap:wrap;margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
 .facts div{font-size:14px;color:var(--text-2)}
 .facts strong{display:block;font-family:'Noto Serif TC',serif;font-size:20px;color:var(--text)}
 
-section{padding:72px 0}
+section{padding:120px 0}
 .sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:32px}
 h2{font-family:'Noto Serif TC',serif;font-size:clamp(28px,4vw,40px);margin:0;color:var(--head);line-height:1.2}
 h2 small{display:block;font-family:'Noto Sans TC',sans-serif;font-size:13px;font-weight:500;letter-spacing:.2em;color:var(--wood-ink);margin-bottom:6px}
@@ -68,13 +68,13 @@ h2 small{display:block;font-family:'Noto Sans TC',sans-serif;font-size:13px;font
 .chip[aria-pressed="true"]{background:var(--head);color:var(--bg);border-color:var(--head)}
 
 /* cards */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
 .card:hover{transform:translateY(-4px)}
 .card[hidden]{display:none}
 .thumb{aspect-ratio:16/10;display:block}
 .thumb svg{width:100%;height:100%;display:block}
-.card-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-body{padding:28px 28px 30px;display:flex;flex-direction:column;gap:10px;flex:1}
 .num{font-family:'Fraunces',serif;font-size:14px;color:var(--wood-ink);letter-spacing:.1em}
 h3{font-family:'Noto Serif TC',serif;font-size:21px;margin:0;line-height:1.35}
 .card p{margin:0;color:var(--text-2);font-size:15px}
@@ -101,13 +101,13 @@ h3{font-family:'Noto Serif TC',serif;font-size:21px;margin:0;line-height:1.35}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--mustard);margin-top:9px;flex:none}
 
 /* versions */
-.timeline{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:18px;max-width:760px}
 .timeline li{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
 .ver{font-family:'Fraunces',serif;font-weight:800;color:var(--head);font-size:20px}
 .timeline .now{font-size:13px;background:var(--mustard);color:#2F3830;padding:2px 10px;border-radius:999px;font-weight:700}
 
 /* contact */
-.contact{background:var(--moss);color:#F4F0E8;border-radius:32px;padding:48px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;position:relative;overflow:hidden}
+.contact{background:var(--moss);color:#F4F0E8;border-radius:32px;padding:64px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;position:relative;overflow:hidden}
 [data-theme="dark"] .contact{background:#3A4A33}
 .contact h2{color:#F4F0E8}
 .contact p{color:#E3E8DC;margin:12px 0 0}
@@ -117,6 +117,46 @@ h3{font-family:'Noto Serif TC',serif;font-size:21px;margin:0;line-height:1.35}
 .toast.show{opacity:1}
 footer{padding:32px 0 48px;color:var(--text-2);font-size:14px;text-align:center}
 
+/* photo */
+.photo-frame{position:relative;width:100%;aspect-ratio:4/5;border-radius:220px 220px 28px 28px;overflow:hidden;background:var(--sage-soft);border:2px dashed var(--wood);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--wood-ink);font-size:15px}
+[data-theme="dark"] .photo-frame{background:#323B33}
+.photo-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art .sun{position:absolute;width:76px;height:76px;border-radius:50%;background:var(--mustard);top:6%;right:-4%;box-shadow:0 0 0 10px color-mix(in srgb,var(--mustard) 25%,transparent)}
+.art .hill{position:absolute;left:-8%;bottom:-6%;width:70%;height:28%;background:var(--moss);border-radius:60% 60% 18px 18px;opacity:.9}
+.art .tagline{position:absolute;left:-6%;bottom:12%;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;box-shadow:var(--shadow);font-weight:700}
+
+/* banners */
+.banner{display:flex;align-items:center;gap:22px;border-radius:28px;padding:28px 32px;margin-bottom:56px;position:relative;overflow:hidden;flex-wrap:wrap}
+.banner .ico{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.55);flex:none}
+.banner h2{margin:0}
+.banner .grow{flex:1;min-width:200px}
+.banner .leaf{position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;opacity:.35}
+.b-sage{background:#DDE4D5}.b-sage .leaf{background:#8A9A82}
+.b-sand{background:#EFE3CE}.b-sand .leaf{background:#D4A53A}
+.b-rose{background:#EEDDD8}.b-rose .leaf{background:#B5857F}
+.b-wood{background:#E6DED2}.b-wood .leaf{background:#A89276}
+[data-theme="dark"] .banner{background:#323B33}
+[data-theme="dark"] .banner .ico{background:rgba(255,255,255,.08)}
+.banner h2,.banner h2 small{color:#2F3830}
+[data-theme="dark"] .banner h2{color:var(--head)}[data-theme="dark"] .banner h2 small{color:var(--wood-ink)}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.tile{font:inherit;text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px;color:var(--text);box-shadow:var(--shadow);transition:transform .2s,background .2s;min-height:150px}
+.tile:hover{transform:translateY(-3px)}
+.tile .ti{width:44px;height:44px;border-radius:14px;display:grid;place-items:center}
+.tile b{font-family:'Noto Serif TC',serif;font-size:18px}
+.tile .tdesc{color:var(--text-2);font-size:14px}
+.tile[aria-expanded="true"]{background:var(--panel)}
+.tile .tmore{font-size:14px;color:var(--text-2);border-top:1px dashed var(--line);padding-top:8px}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.badge{box-shadow:none!important;background:transparent;border:none;border-radius:22px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:var(--shadow)}
+.seal{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;border:2px dashed currentColor}
+.badge b{font-family:'Noto Serif TC',serif;font-size:17px}
+.badge span{font-size:13px;color:var(--text-2)}
+.toolrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.toolrow .chip{background:var(--card)}
+
 /* reveal */
 .reveal{animation:rise .7s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
@@ -124,19 +164,22 @@ footer{padding:32px 0 48px;color:var(--text-2);font-size:14px;text-align:center}
 
 /* responsive */
 @media (max-width:900px){
-  .hero{padding:56px 0 48px}
+  .hero{padding:72px 0 72px}
   .hero .wrap{grid-template-columns:1fr;gap:24px}
-  .art{max-width:300px;order:-1}
+  .art{max-width:240px;order:-1}
   .grid{grid-template-columns:1fr 1fr}
   .split,.contact{grid-template-columns:1fr}
-  .contact{padding:32px}
+  .tiles,.badges{grid-template-columns:1fr 1fr}
+  .contact{padding:40px 28px}
 }
 @media (max-width:600px){
-  .wrap{padding:0 18px}
+  .wrap{padding:0 22px}
   .navlinks a{display:none}
   .grid{grid-template-columns:1fr}
-  section{padding:52px 0}
+  section{padding:80px 0}
   .skill{grid-template-columns:1fr;gap:2px}
+  .banner{padding:18px}
+  .badges{grid-template-columns:1fr 1fr}
   .timeline li{grid-template-columns:1fr auto}
   .timeline li .desc{grid-column:1/-1;order:3}
 }
@@ -151,6 +194,7 @@ footer{padding:32px 0 48px;color:var(--text-2);font-size:14px;text-align:center}
     <div class="navlinks">
       <a href="#works">作品</a>
       <a href="#about">能力</a>
+      <a href="#certs">證照</a>
       <a href="#versions">版本</a>
       <a href="#contact">聯絡</a>
       <button class="btn icon" id="themeBtn" type="button" aria-label="切換深色模式" aria-pressed="false">
@@ -179,20 +223,13 @@ footer{padding:32px 0 48px;color:var(--text-2);font-size:14px;text-align:center}
         <div><strong>AI 課程</strong>RAG · 微調 · 影像</div>
       </div>
     </div>
-    <div class="art" aria-hidden="true">
-      <svg viewBox="0 0 400 400">
-        <defs>
-          <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .12 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-        </defs>
-        <circle cx="200" cy="200" r="168" fill="#E3E8DC"/>
-        <path d="M60 280 C110 200 170 230 210 170 C250 110 320 130 350 90 L350 330 Q350 360 320 360 L90 360 Q60 360 60 330 Z" fill="#8A9A82" opacity=".85"/>
-        <path d="M40 320 C120 270 200 310 270 260 C320 225 350 240 370 230 L370 350 L40 350 Z" fill="#4E6334"/>
-        <circle cx="285" cy="120" r="38" fill="#D4A53A"/>
-        <path d="M130 260 L150 196 L170 260 Z M160 268 L184 186 L208 268 Z" fill="#2F3830" opacity=".85"/>
-        <rect x="96" y="96" width="92" height="64" rx="12" fill="#FBF8F1" stroke="#6E6152" stroke-width="2"/>
-        <path d="M110 140 L126 124 L140 134 L156 114 L174 128" fill="none" stroke="#B5857F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="200" cy="200" r="168" fill="#000" filter="url(#grain)" opacity=".5"/>
-      </svg>
+    <div class="art">
+      <span class="sun" aria-hidden="true"></span>
+      <div class="photo-frame" id="photo">
+        <!-- 照片放好後換成：<img src="assets/photo.jpg" alt="Clair 的照片"> -->
+        <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        <span>照片位置</span>
+      </div>
     </div>
   </div>
 </header>
@@ -200,8 +237,10 @@ footer{padding:32px 0 48px;color:var(--text-2);font-size:14px;text-align:center}
 <main>
 <section id="works" aria-labelledby="works-title">
   <div class="wrap">
-    <div class="sec-head">
-      <h2 id="works-title"><small>SELECTED WORKS</small>精選作品</h2>
+    <div class="banner b-sage">
+      <span class="leaf" aria-hidden="true"></span>
+      <span class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4E6334" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
+      <h2 class="grow" id="works-title"><small>01 · SELECTED WORKS</small>精選作品</h2>
       <div class="filters" role="group" aria-label="依類型篩選作品">
         <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
         <button class="chip" type="button" data-filter="rag" aria-pressed="false">RAG 問答</button>
@@ -219,7 +258,7 @@ footer{padding:32px 0 48px;color:var(--text-2);font-size:14px;text-align:center}
           <span class="num">01 · RAG</span>
           <h3>永續發展年報智慧問答</h3>
           <p>把國家永續發展年報變成可以直接發問的助理，答案附上出處段落。</p>
-          <div class="tags"><span class="tag">RAG</span><span class="tag">向量資料庫</span><span class="tag">Streamlit</span><span class="tag">LINE</span></div>
+          <div class="tags"><span class="tag">RAG</span><span class="tag">Streamlit</span><span class="tag">LINE</span></div>
           <button class="more" type="button" aria-expanded="false" aria-controls="d1">展開詳情
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </button>
@@ -241,7 +280,7 @@ footer{padding:32px 0 48px;color:var(--text-2);font-size:14px;text-align:center}
           <span class="num">02 · LLM</span>
           <h3>稽核問答聊天機器人</h3>
           <p>用稽核題庫微調小型語言模型，比較微調前後回答品質。</p>
-          <div class="tags"><span class="tag">Qwen2.5</span><span class="tag">SFT</span><span class="tag">QLoRA</span><span class="tag">DPO</span><span class="tag">Gradio</span></div>
+          <div class="tags"><span class="tag">SFT</span><span class="tag">DPO</span><span class="tag">Gradio</span></div>
           <button class="more" type="button" aria-expanded="false" aria-controls="d2">展開詳情
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </button>
@@ -263,7 +302,7 @@ footer{padding:32px 0 48px;color:var(--text-2);font-size:14px;text-align:center}
           <span class="num">03 · VISION</span>
           <h3>流浪貓剪耳（TNR）辨識</h3>
           <p>三人小組專題：用影像辨識找出已結紮的剪耳標記，並連結 ESG 議題。</p>
-          <div class="tags"><span class="tag">YOLO</span><span class="tag">自訂資料集</span><span class="tag">ESG</span></div>
+          <div class="tags"><span class="tag">YOLO</span><span class="tag">ESG</span></div>
           <button class="more" type="button" aria-expanded="false" aria-controls="d3">展開詳情
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </button>
@@ -282,32 +321,63 @@ footer{padding:32px 0 48px;color:var(--text-2);font-size:14px;text-align:center}
 
 <section id="about" aria-labelledby="about-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="about-title"><small>SKILLS</small>能力與證照</h2></div>
-    <div class="split">
-      <div class="panel">
-        <h3>我能做的事</h3>
-        <div class="skill"><b>專案管理</b><span>需求訪談、時程規劃、跨部門協調</span></div>
-        <div class="skill"><b>ESG 查證</b><span>碳盤查、碳足跡、能源、職業安全</span></div>
-        <div class="skill"><b>AI 應用</b><span>RAG、向量資料庫、LLM 微調、影像辨識、MCP 工具</span></div>
-        <div class="skill"><b>設計感</b><span>藝術背景，重視介面與報告清楚好讀</span></div>
-      </div>
-      <div class="panel">
-        <h3>證照</h3>
-        <div class="cert"><span class="dot"></span><div><b>國際 ESG 內部查證員</b><br><span style="color:var(--text-2)">碳盤查 · 碳足跡 · 能源 · 職業安全</span></div></div>
-        <h3 style="margin-top:20px">常用工具</h3>
-        <div class="pills">
-          <span class="pill">Python</span><span class="pill">Streamlit</span><span class="pill">Gradio</span><span class="pill">ChromaDB</span><span class="pill">Qdrant</span><span class="pill">Pinecone</span><span class="pill">Hugging Face</span><span class="pill">YOLO</span><span class="pill">Ollama</span><span class="pill">FastMCP</span>
-        </div>
-      </div>
+    <div class="banner b-sand">
+      <span class="leaf" aria-hidden="true"></span>
+      <span class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8A6A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></span>
+      <h2 class="grow" id="about-title"><small>02 · SKILLS</small>我能做的事</h2>
+      
+    </div>
+    <div class="tiles">
+      <button class="tile" type="button" aria-expanded="false">
+        <span class="ti" style="background:#DDE4D5" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4E6334" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
+        <b>專案管理</b><span class="tdesc">十年以上軟體系統 PM</span>
+        <span class="tmore" hidden>需求訪談、時程規劃、跨部門協調，把想法變成上線的系統。</span>
+      </button>
+      <button class="tile" type="button" aria-expanded="false">
+        <span class="ti" style="background:#EFE3CE" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6A1F" stroke-width="2" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-10-1 12-5 16-10 16"/><path d="M4 20c4-4 7-6 10-7"/></svg></span>
+        <b>ESG 查證</b><span class="tdesc">國際內部查證員</span>
+        <span class="tmore" hidden>碳盤查、碳足跡、能源、職業安全，讀得懂永續報告背後的數字。</span>
+      </button>
+      <button class="tile" type="button" aria-expanded="false">
+        <span class="ti" style="background:#EEDDD8" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8C5A54" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span>
+        <b>AI 應用</b><span class="tdesc">RAG · 微調 · 影像</span>
+        <span class="tmore" hidden>RAG 問答、向量資料庫、LLM 微調、YOLO 影像辨識、FastMCP 工具。</span>
+      </button>
+      <button class="tile" type="button" aria-expanded="false">
+        <span class="ti" style="background:#E6DED2" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6E6152" stroke-width="2" stroke-linecap="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><path d="M12 22a10 10 0 1 1 10-10c0 2-1.5 3-3 3h-2a2 2 0 0 0-1.5 3.3A2 2 0 0 1 12 22z"/></svg></span>
+        <b>設計感</b><span class="tdesc">藝術背景</span>
+        <span class="tmore" hidden>重視介面、簡報與報告的清楚好讀，這個作品集也是自己參與設計。</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="certs" aria-labelledby="cert-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="banner b-rose">
+      <span class="leaf" aria-hidden="true"></span>
+      <span class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8C5A54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></span>
+      <h2 class="grow" id="cert-title"><small>03 · CERTIFICATES</small>國際 ESG 內部查證員</h2>
+    </div>
+    <div class="badges">
+      <div class="badge" style="color:#4E6334"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M6 20V10l4 3V9l4 3V6l4 3v11"/></svg></span><b style="color:var(--text)">碳盤查</b><span>組織溫室氣體</span></div>
+      <div class="badge" style="color:#8A6A1F"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-4 3-6 6-10z"/></svg></span><b style="color:var(--text)">碳足跡</b><span>產品生命週期</span></div>
+      <div class="badge" style="color:#6E6152"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><b style="color:var(--text)">能源管理</b><span>能源使用與績效</span></div>
+      <div class="badge" style="color:#8C5A54"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/></svg></span><b style="color:var(--text)">職業安全</b><span>職場安全衛生</span></div>
     </div>
   </div>
 </section>
 
 <section id="versions" aria-labelledby="ver-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="ver-title"><small>VERSIONS</small>版本紀錄</h2></div>
+    <div class="banner b-wood">
+      <span class="leaf" aria-hidden="true"></span>
+      <span class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6E6152" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8.5 6H12a4 4 0 0 1 4 4v-.5M8.5 18H12a4 4 0 0 0 4-4"/></svg></span>
+      <h2 class="grow" id="ver-title"><small>04 · VERSIONS</small>版本紀錄</h2>
+    </div>
     <ol class="timeline">
-      <li><span class="ver">v2.0</span><span class="desc">設計感作品集：三張作品卡、篩選、深色模式、手機版</span><span class="now">目前版本</span></li>
+      <li><span class="ver">v2.1</span><span class="desc">北歐風橫幅與卡片、大量留白、加入照片位置</span><span class="now">目前版本</span></li>
+      <li><span class="ver">v2.0</span><span class="desc">設計感作品集：三張作品卡、篩選、深色模式、手機版</span><a class="btn" href="versions/v2.0/">開啟</a></li>
       <li><span class="ver">v1.1</span><span class="desc">一頁式履歷，姓名改為「Clair的履歷範本」</span><a class="btn" href="versions/v1.1/">開啟</a></li>
       <li><span class="ver">v1.0</span><span class="desc">北歐風一頁式履歷範本（A4）</span><a class="btn" href="versions/v1.0/">開啟</a></li>
     </ol>
@@ -356,6 +426,10 @@ footer{padding:32px 0 48px;color:var(--text-2);font-size:14px;text-align:center}
     var open=b.getAttribute('aria-expanded')==='true', d=document.getElementById(b.getAttribute('aria-controls'));
     b.setAttribute('aria-expanded',!open); d.hidden=open;
     b.firstChild.nodeValue=open?'展開詳情 ':'收合詳情 ';
+  })});
+
+  document.querySelectorAll('.tile').forEach(function(t){t.addEventListener('click',function(){
+    var open=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',!open);t.querySelector('.tmore').hidden=open;
   })});
 
   var toast=document.getElementById('toast');
