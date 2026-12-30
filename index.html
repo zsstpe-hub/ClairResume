@@ -83,7 +83,7 @@ h3{font-family:var(--round);font-weight:500;font-size:19px;margin:0;line-height:
 .tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--panel);color:var(--text-2)}
 .more{font:inherit;font-size:15px;cursor:pointer;margin-top:auto;align-self:flex-start;min-height:44px;background:none;border:none;color:var(--head);font-weight:700;padding:8px 0;display:inline-flex;align-items:center;gap:6px}
 .more svg{transition:transform .25s}
-.more:hover svg{transform:translateX(3px)}
+.more:hover .more-v{transform:translateY(2px)}
 .detail{border-top:1px dashed var(--line);padding-top:12px;font-size:15px;color:var(--text-2)}
 .detail ul{margin:0;padding-left:18px}
 .detail li{margin-bottom:4px}
@@ -199,6 +199,13 @@ nav{position:sticky;z-index:5}
 body.fx #glow{opacity:1}
 body.fx .card{transition:transform .15s ease-out,box-shadow .25s;transform-style:preserve-3d;will-change:transform}
 
+/* more chevron */
+.more-v{display:block;width:30px;height:13px;margin:6px auto 0;color:var(--text-2);opacity:.75;transition:transform .25s,opacity .2s}
+.tile .more-v{margin:4px 0 0}
+.tile:hover .more-v,.badge:hover .more-v{opacity:1}
+[aria-expanded="true"] .more-v{transform:rotate(180deg)}
+.more .more-v{display:inline-block;margin:0 0 0 4px;width:22px;height:10px;opacity:1;color:var(--head)}
+
 /* reveal */
 .reveal{animation:rise .7s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
@@ -312,7 +319,7 @@ body.fx .card{transition:transform .15s ease-out,box-shadow .25s;transform-style
           <p>把國家永續發展年報變成可以直接發問的助理，答案附上出處段落。</p>
           <div class="tags"><span class="tag">RAG</span><span class="tag">Streamlit</span><span class="tag">LINE</span></div>
           <button class="more" type="button" aria-haspopup="dialog" data-detail="d1">看詳情
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <div class="detail" id="d1" hidden>
             <ul>
@@ -340,7 +347,7 @@ body.fx .card{transition:transform .15s ease-out,box-shadow .25s;transform-style
           <p>用稽核題庫微調小型語言模型，比較微調前後回答品質。</p>
           <div class="tags"><span class="tag">SFT</span><span class="tag">DPO</span><span class="tag">Gradio</span></div>
           <button class="more" type="button" aria-haspopup="dialog" data-detail="d2">看詳情
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <div class="detail" id="d2" hidden>
             <ul>
@@ -368,7 +375,7 @@ body.fx .card{transition:transform .15s ease-out,box-shadow .25s;transform-style
           <p>三人小組專題：用影像辨識找出已結紮的剪耳標記，並連結 ESG 議題。</p>
           <div class="tags"><span class="tag">YOLO</span><span class="tag">ESG</span></div>
           <button class="more" type="button" aria-haspopup="dialog" data-detail="d3">看詳情
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <div class="detail" id="d3" hidden>
             <ul>
@@ -402,21 +409,25 @@ body.fx .card{transition:transform .15s ease-out,box-shadow .25s;transform-style
       <button class="tile" type="button" aria-expanded="false">
         <span class="ti" style="background:#DDE4D5" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4E6334" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
         <b>專案管理</b><span class="tdesc">十年以上軟體系統 PM</span>
+        <svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="tmore" hidden>需求訪談、時程規劃、跨部門協調，把想法變成上線的系統。</span>
       </button>
       <button class="tile" type="button" aria-expanded="false">
         <span class="ti" style="background:#EFE3CE" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6A1F" stroke-width="2" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-10-1 12-5 16-10 16"/><path d="M4 20c4-4 7-6 10-7"/></svg></span>
         <b>ESG 查證</b><span class="tdesc">國際內部查證員</span>
+        <svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="tmore" hidden>碳盤查、碳足跡、能源、職業安全，讀得懂永續報告背後的數字。</span>
       </button>
       <button class="tile" type="button" aria-expanded="false">
         <span class="ti" style="background:#EEDDD8" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8C5A54" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span>
         <b>AI 應用</b><span class="tdesc">RAG · 微調 · 影像</span>
+        <svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="tmore" hidden>RAG 問答、向量資料庫、LLM 微調、YOLO 影像辨識、FastMCP 工具。</span>
       </button>
       <button class="tile" type="button" aria-expanded="false">
         <span class="ti" style="background:#E6DED2" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6E6152" stroke-width="2" stroke-linecap="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><path d="M12 22a10 10 0 1 1 10-10c0 2-1.5 3-3 3h-2a2 2 0 0 0-1.5 3.3A2 2 0 0 1 12 22z"/></svg></span>
         <b>設計感</b><span class="tdesc">藝術底蘊</span>
+        <svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="tmore" hidden>重視介面、簡報與報告的清楚好讀，這個作品集也是自己參與設計。</span>
       </button>
     </div>
@@ -432,11 +443,11 @@ body.fx .card{transition:transform .15s ease-out,box-shadow .25s;transform-style
       <h2 class="grow" id="cert-title"><small>03 · CERTIFICATES</small>證照</h2>
     </div>
     <div class="badges">
-      <button class="badge" type="button" aria-expanded="false" style="color:#4E6334"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M6 20V10l4 3V9l4 3V6l4 3v11"/></svg></span><b style="color:var(--text)">碳盤查</b><span>組織溫室氣體</span><span class="bmore" hidden>盤點組織營運產生的溫室氣體排放，檢查數據與計算是否可靠。</span></button>
-      <button class="badge" type="button" aria-expanded="false" style="color:#8A6A1F"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-4 3-6 6-10z"/></svg></span><b style="color:var(--text)">碳足跡</b><span>產品生命週期</span><span class="bmore" hidden>計算一項產品從原料、製造到廢棄的碳排放，並查核過程。</span></button>
-      <button class="badge" type="button" aria-expanded="false" style="color:#6E6152"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><b style="color:var(--text)">能源管理</b><span>能源使用與績效</span><span class="bmore" hidden>檢視能源使用情形與節能績效，找出改善機會。</span></button>
-      <button class="badge" type="button" aria-expanded="false" style="color:#8C5A54"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/></svg></span><b style="color:var(--text)">職業安全</b><span>職場安全衛生</span><span class="bmore" hidden>檢視職場安全衛生管理是否落實，降低工作風險。</span></button>
-      <button class="badge" type="button" aria-expanded="false" style="color:#4F6A8A"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></span><b style="color:var(--text)">Gemini Certified Educator</b><span>AI 教學應用</span><span class="bmore" hidden>Google 為教育工作者提供的 Gemini 認證，著重把生成式 AI 用在教學與工作上。</span></button>
+      <button class="badge" type="button" aria-expanded="false" style="color:#4E6334"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M6 20V10l4 3V9l4 3V6l4 3v11"/></svg></span><b style="color:var(--text)">碳盤查</b><span>組織溫室氣體</span><svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bmore" hidden>盤點組織營運產生的溫室氣體排放，檢查數據與計算是否可靠。</span></button>
+      <button class="badge" type="button" aria-expanded="false" style="color:#8A6A1F"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-4 3-6 6-10z"/></svg></span><b style="color:var(--text)">碳足跡</b><span>產品生命週期</span><svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bmore" hidden>計算一項產品從原料、製造到廢棄的碳排放，並查核過程。</span></button>
+      <button class="badge" type="button" aria-expanded="false" style="color:#6E6152"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><b style="color:var(--text)">能源管理</b><span>能源使用與績效</span><svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bmore" hidden>檢視能源使用情形與節能績效，找出改善機會。</span></button>
+      <button class="badge" type="button" aria-expanded="false" style="color:#8C5A54"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/></svg></span><b style="color:var(--text)">職業安全</b><span>職場安全衛生</span><svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bmore" hidden>檢視職場安全衛生管理是否落實，降低工作風險。</span></button>
+      <button class="badge" type="button" aria-expanded="false" style="color:#4F6A8A"><span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></span><b style="color:var(--text)">Gemini Certified Educator</b><span>AI 教學應用</span><svg class="more-v" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 2 L14 10 L26 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bmore" hidden>Google 為教育工作者提供的 Gemini 認證，著重把生成式 AI 用在教學與工作上。</span></button>
     </div>
   </div>
 </section>
